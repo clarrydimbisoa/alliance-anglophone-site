@@ -6,6 +6,7 @@ const groups = {
   home: { fr: "fr/index.html", en: "en/index.html", mg: "mg/index.html" },
   programs: { fr: "fr/programmes.html", en: "en/programs.html", mg: "mg/programa.html" },
   pricing: { fr: "fr/tarifs.html", en: "en/pricing.html", mg: "mg/saram-piofanana.html" },
+  about: { fr: "fr/a-propos.html", en: "en/about.html", mg: "mg/momba-anay.html" },
   mission: { fr: "fr/mission.html", en: "en/mission.html", mg: "mg/iraka.html" },
   impact: { fr: "fr/impact.html", en: "en/impact.html", mg: "mg/fiantraikany.html" },
   partners: { fr: "fr/partenaires.html", en: "en/partners.html", mg: "mg/mpiara-miombon-antoka.html" },
@@ -22,7 +23,7 @@ const entries = [`  <url>\n    <loc>${base}</loc>\n    <lastmod>2026-09-22</last
 
 for (const versions of Object.values(groups)) {
   for (const path of Object.values(versions)) {
-    entries.push(`  <url>\n    <loc>${base}${path}</loc>\n    <lastmod>2026-09-22</lastmod>\n${alternateTags(versions)}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${base}${versions.fr}"/>\n  </url>`);
+    entries.push(`  <url>\n    <loc>${base}${path}</loc>\n    <lastmod>${versions === groups.about ? "2026-11-30" : "2026-09-22"}</lastmod>\n${alternateTags(versions)}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${base}${versions.fr}"/>\n  </url>`);
   }
 }
 

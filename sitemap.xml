@@ -81,6 +81,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://allianceanglophone.mg/fr/tarifs.html"/>
   </url>
   <url>
+    <loc>https://allianceanglophone.mg/fr/a-propos.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/momba-anay.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://allianceanglophone.mg/fr/a-propos.html"/>
+  </url>
+  <url>
+    <loc>https://allianceanglophone.mg/en/about.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/momba-anay.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://allianceanglophone.mg/fr/a-propos.html"/>
+  </url>
+  <url>
+    <loc>https://allianceanglophone.mg/mg/momba-anay.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/momba-anay.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://allianceanglophone.mg/fr/a-propos.html"/>
+  </url>
+  <url>
     <loc>https://allianceanglophone.mg/fr/mission.html</loc>
     <lastmod>2026-09-22</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/mission.html"/>

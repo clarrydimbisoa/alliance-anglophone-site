@@ -151,9 +151,31 @@ for (const file of ["fr/merci.html", "en/thank-you.html", "mg/misaotra.html"]) {
 }
 
 const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
-assert((sitemap.match(/<url>/g) || []).length === 34, "sitemap.xml: expected 34 URLs");
+assert((sitemap.match(/<url>/g) || []).length === 37, "sitemap.xml: expected 37 URLs");
 assert(!/<priority>|<changefreq>|2026-06-05/.test(sitemap), "sitemap.xml: stale or ignored metadata remains");
 assert(existsSync(join(root, "404.html")), "Missing multilingual 404 page");
+
+const aboutPages = { en: "about.html", fr: "a-propos.html", mg: "momba-anay.html" };
+const aboutLabels = { en: "About Us", fr: "À propos", mg: "Momba anay" };
+for (const path of primary) {
+  const file = path.slice(root.length);
+  const lang = file.slice(0, 2);
+  const html = readFileSync(path, "utf8");
+  const header = html.match(/<header\b[\s\S]*?<\/header>/i)?.[0] || "";
+  assert(header.includes(`href="${aboutPages[lang]}">${aboutLabels[lang]}</a>`), `${file}: missing About Us navigation`);
+  if (file === `${lang}/${aboutPages[lang]}`) {
+    assert(header.includes(`class="active" aria-current="page" href="${aboutPages[lang]}"`), `${file}: About Us active state missing`);
+    for (const [other, name] of Object.entries(aboutPages)) {
+      assert(html.includes(`hreflang="${other}" href="https://allianceanglophone.mg/${other}/${name}"`), `${file}: missing About Us hreflang ${other}`);
+      if (other !== lang) assert(header.includes(`href="../${other}/${name}"`), `${file}: wrong About Us language link`);
+    }
+    assert(!/name="robots"[^>]*noindex/i.test(html), `${file}: About Us must be indexable`);
+  }
+}
+for (const [lang, name] of Object.entries(aboutPages)) {
+  assert(existsSync(join(root, lang, name)), `Missing About Us page ${lang}/${name}`);
+  assert(sitemap.includes(`<loc>https://allianceanglophone.mg/${lang}/${name}</loc>`), `Missing About Us sitemap URL ${lang}/${name}`);
+}
 
 const robots = readFileSync(join(root, "robots.txt"), "utf8");
 assert(/^User-agent:\s*\*/m.test(robots), "robots.txt: missing universal crawler rule");
