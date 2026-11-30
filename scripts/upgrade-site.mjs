@@ -13,6 +13,7 @@ const equivalents = {
   "index": { fr: "index.html", en: "index.html", mg: "index.html" },
   "programs": { fr: "programmes.html", en: "programs.html", mg: "programa.html" },
   "pricing": { fr: "tarifs.html", en: "pricing.html", mg: "saram-piofanana.html" },
+  "about": { fr: "a-propos.html", en: "about.html", mg: "momba-anay.html" },
   "mission": { fr: "mission.html", en: "mission.html", mg: "iraka.html" },
   "impact": { fr: "impact.html", en: "impact.html", mg: "fiantraikany.html" },
   "partners": { fr: "partenaires.html", en: "partners.html", mg: "mpiara-miombon-antoka.html" },
@@ -35,6 +36,7 @@ const heroForPage = {
   index: "hero-home-v2.webp",
   programs: "hero-programs-v1.webp",
   pricing: "hero-options-v1.webp",
+  about: "hero-mission-v1.webp",
   mission: "hero-mission-v1.webp",
   impact: "hero-impact-v1.webp",
   partners: "hero-contact-v1.webp",
@@ -50,6 +52,7 @@ const socialForPage = {
   index: "social-preview-home-v2.jpg",
   programs: "social-preview-programs-v1.jpg",
   pricing: "social-preview-options-v1.jpg",
+  about: "social-preview-mission-v1.jpg",
   mission: "social-preview-mission-v1.jpg",
   impact: "social-preview-impact-v1.jpg",
   partners: "social-preview-contact-v1.jpg",
@@ -74,9 +77,9 @@ const footerLabels = {
 };
 
 const navLabels = {
-  fr: { index: "Accueil", programs: "Programmes", pricing: "Tarifs", mission: "Mission", impact: "Impact", partners: "Organisations", volunteer: "Bénévolat", registration: "Inscription", contact: "Contact" },
-  en: { index: "Home", programs: "Programs", pricing: "Pricing", mission: "Mission", impact: "Impact", partners: "Organizations", volunteer: "Volunteer", registration: "Registration", contact: "Contact" },
-  mg: { index: "Fandraisana", programs: "Programa", pricing: "Saram-piofanana", mission: "Iraka", impact: "Fiantraikany", partners: "Organisation", volunteer: "Asa an-tsitrapo", registration: "Fisoratana", contact: "Fifandraisana" }
+  fr: { index: "Accueil", programs: "Programmes", pricing: "Tarifs", about: "À propos", mission: "Mission", impact: "Impact", partners: "Organisations", volunteer: "Bénévolat", registration: "Inscription", contact: "Contact" },
+  en: { index: "Home", programs: "Programs", pricing: "Pricing", about: "About Us", mission: "Mission", impact: "Impact", partners: "Organizations", volunteer: "Volunteer", registration: "Registration", contact: "Contact" },
+  mg: { index: "Fandraisana", programs: "Programa", pricing: "Saram-piofanana", about: "Momba anay", mission: "Iraka", impact: "Fiantraikany", partners: "Organisation", volunteer: "Asa an-tsitrapo", registration: "Fisoratana", contact: "Fifandraisana" }
 };
 
 function escapeAttribute(value) {
@@ -141,7 +144,7 @@ function updateLanguageLinks(content, language, page) {
 
 function standardizePrimaryNavigation(content, language, page) {
   const labels = navLabels[language];
-  const pages = ["index", "programs", "pricing", "mission", "impact", "partners", "volunteer", "registration", "contact"];
+  const pages = ["index", "about", "programs", "pricing", "mission", "impact", "partners", "volunteer", "registration", "contact"];
   const links = pages.map((target) => {
     const active = page === target ? ' class="active" aria-current="page"' : "";
     return `<a${active} href="${equivalents[target][language]}">${labels[target]}</a>`;
