@@ -1,6 +1,40 @@
-/* Founder profile: scoped to the About Us pages. */
-.founder-profile { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(20px, 4vw, 36px); align-items: start; text-align: left; }
-.founder-portrait { display: block; width: 100%; height: auto; border-radius: 12px; }
-.founder-bio { min-width: 0; }
-.founder-role { margin-top: 0.5rem; }
-@media (max-width: 760px) { .founder-profile { grid-template-columns: minmax(0, 1fr); } .founder-portrait { max-width: 420px; margin-inline: auto; } }
+/* About Us only. Shared navigation and other pages remain unchanged. */
+.about-page main { --aa-navy: #062b63; --aa-blue: #0f4fbf; --aa-gold: #d8aa2b; --aa-border: #dce4ef; }
+.about-page main > section:not(.page-hero) { padding: clamp(32px,5vw,68px) clamp(16px,5vw,72px); }
+.about-page .aa-wrap { width: 100%; max-width: 1220px; margin-inline: auto; }
+.about-page h2,.about-page h3,.about-page h4 { color: var(--aa-navy); line-height: 1.25; overflow-wrap: anywhere; }
+.about-page .aa-wrap h2 { font-size: clamp(1.5rem,2.5vw,2rem); margin: 0 0 1rem; }
+.about-page .aa-wrap p { line-height: 1.75; margin: 0 0 1rem; }
+.about-page .aa-intro,.about-page .aa-quality { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(24px,4vw,52px); align-items:start; }
+.about-page .aa-history,.about-page .aa-quality article { border-left: 4px solid var(--aa-gold); padding: 0 0 0 24px; }
+.about-page .founder-profile { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr); gap: clamp(24px,4vw,52px); align-items: start; text-align: left; padding: clamp(20px,3.5vw,42px); border: 1px solid var(--aa-border); border-top: 5px solid var(--aa-blue); border-radius: 18px; background:#fff; box-shadow: 0 12px 32px rgba(6,43,99,.07); }
+.about-page .founder-portrait { display:block; width:100%; height:auto; border-radius:12px; }
+.about-page .founder-bio { min-width:0; }
+.about-page .founder-bio h3 { font-size:clamp(1.45rem,2.4vw,2rem); margin:0 0 .35rem; }
+.about-page .founder-role { font-weight:700; color:#0b4396; margin:0 0 1.4rem; }
+.about-page .founder-bio h4 { font-size:1.15rem; margin:1.25rem 0 .7rem; }
+.about-page .aa-facts { display:grid; gap:12px; margin-top:18px; }
+.about-page .aa-facts > div { display:grid; gap:4px; background:#f4f7fb; padding:16px; border-radius:10px; border-left:3px solid var(--aa-gold); }
+.about-page .aa-facts strong { font-size:2rem; line-height:1; color:var(--aa-navy); }
+.about-page .aa-facts small { color:#475569; }
+.about-page .aa-skills { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.about-page .aa-skills li { border:1px solid var(--aa-border); border-radius:8px; padding:9px 12px; background:#f7f9fc; }
+.about-page .aa-journey-title { margin:32px 0 16px; font-size:1.5rem; }
+.about-page .aa-journey,.about-page .aa-values { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.about-page .aa-journey article { background:white; padding:20px; border-radius:12px; border:1px solid var(--aa-border); }
+.about-page .aa-journey h4 { margin:0 0 8px; font-size:1.05rem; }
+.about-page .aa-journey p,.about-page .aa-values p { margin:0; }
+.about-page .aa-team-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:24px; }
+.about-page .aa-team-card { overflow:hidden; border:1px solid var(--aa-border); border-radius:12px; background:#fff; }
+.about-page .aa-team-card img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; object-position:center 30%; }
+.about-page .aa-team-card > div { padding:20px; }
+.about-page .aa-team-card h3 { margin:0 0 8px; }
+.about-page a:focus-visible { outline:3px solid #d8aa2b; outline-offset:4px; }
+@media(max-width:760px) {
+ .about-page .aa-intro,.about-page .aa-quality,.about-page .founder-profile,.about-page .aa-journey,.about-page .aa-values { grid-template-columns:minmax(0,1fr); }
+ .about-page .founder-portrait { max-width:420px; margin-inline:auto; }
+ .about-page .aa-skills { grid-template-columns:minmax(0,1fr); }
+ .about-page .aa-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .about-page .aa-facts > div { padding:12px; }
+ .about-page .page-hero h1 { font-size:clamp(1.85rem,6vw,2.5rem); }
+}
