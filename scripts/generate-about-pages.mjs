@@ -10,7 +10,7 @@ const locales = {
     heading: "About Alliance Anglophone", lead: "A learning initiative connecting practical English, employability, professional confidence, and access to opportunity.",
     storyTitle: "Who we are", story: ["Alliance Anglophone is being developed in Toamasina, Madagascar, as an online-first English and employability initiative. Our programmes are designed to connect language learning with communication, workplace readiness, and real professional goals.", "We are building the organisation progressively. We publish only roles that are genuinely assigned and only team profiles whose information has been checked and whose owner has agreed to publication."],
     valuesTitle: "How we work", values: [["Practical learning", "English is taught for real communication, study, work, and professional development."], ["Respect and inclusion", "Learners, volunteers, partners, and team members are treated with dignity."], ["Transparency", "Prices, programme status, responsibilities, and claims are communicated accurately."], ["Responsible visibility", "A person’s profile, image, voice, or story is published only with informed permission."]],
-    teamTitle: "Our team", teamIntro: "Additional team profiles will be added after their role, profile information, and publication preferences have been confirmed.",
+    teamTitle: "Our team", teamIntro: "Meet the professionals contributing to our specialized training programmes.",
     rolesTitle: "Roles that may be represented", roles: ["Programme coordination", "English teaching and facilitation", "Learner support and administration", "Career and employability support", "Communication and digital content", "Community outreach and volunteer support", "Partnerships and institutional relations"],
     joinTitle: "Joining or appearing on the team page", joinBody: "Being a volunteer or collaborator does not automatically require public visibility. Each person chooses which approved information may be displayed and may request a correction or withdrawal of future use.", downloadLabel: "Request the team profile and media-consent form", volunteerLabel: "Explore volunteer roles", volunteer: "volunteer.html"
   },
@@ -19,7 +19,7 @@ const locales = {
     heading: "À propos d’Alliance Anglophone", lead: "Une initiative de formation reliant anglais pratique, employabilité, confiance professionnelle et accès aux opportunités.",
     storyTitle: "Qui sommes-nous ?", story: ["Alliance Anglophone se développe à Toamasina, Madagascar, comme une initiative d’anglais et d’employabilité principalement en ligne. Nos programmes relient l’apprentissage linguistique à la communication, à la préparation au travail et à des objectifs professionnels concrets.", "Nous construisons l’organisation progressivement. Nous ne publions que les fonctions réellement attribuées et les profils dont les informations ont été vérifiées et dont la personne concernée a autorisé la publication."],
     valuesTitle: "Notre manière de travailler", values: [["Apprentissage pratique", "L’anglais est enseigné pour la communication réelle, les études, le travail et l’évolution professionnelle."], ["Respect et inclusion", "Les apprenants, bénévoles, partenaires et membres de l’équipe sont traités avec dignité."], ["Transparence", "Les tarifs, l’état des programmes, les responsabilités et les affirmations sont communiqués avec exactitude."], ["Visibilité responsable", "Le profil, l’image, la voix ou le témoignage d’une personne ne sont publiés qu’avec son consentement éclairé."]],
-    teamTitle: "Notre équipe", teamIntro: "Les autres profils des membres et bénévoles seront ajoutés après confirmation de leur fonction, de leurs informations et de leurs choix de publication.",
+    teamTitle: "Notre équipe", teamIntro: "Découvrez les professionnels qui contribuent à nos formations spécialisées.",
     rolesTitle: "Fonctions pouvant être représentées", roles: ["Coordination des programmes", "Enseignement et animation en anglais", "Accompagnement des apprenants et administration", "Appui à l’employabilité et à la carrière", "Communication et contenus numériques", "Mobilisation communautaire et bénévolat", "Partenariats et relations institutionnelles"],
     joinTitle: "Rejoindre l’équipe ou apparaître sur cette page", joinBody: "Être bénévole ou collaborateur n’impose pas d’être publiquement visible. Chaque personne choisit les informations approuvées qui peuvent être affichées et peut demander une correction ou l’arrêt des utilisations futures.", downloadLabel: "Demander la fiche de profil et le formulaire de consentement média", volunteerLabel: "Découvrir les rôles bénévoles", volunteer: "benevolat.html"
   },
@@ -28,7 +28,7 @@ const locales = {
     heading: "Momba ny Alliance Anglophone", lead: "Fandraisana andraikitra mampifandray ny anglisy azo ampiharina, ny fahafahana mahazo asa, ny fahatokisana matihanina ary ny fahazoana fahafahana.",
     storyTitle: "Iza izahay?", story: ["Ny Alliance Anglophone dia aorina tsikelikely eto Toamasina, Madagasikara, ho fandraisana andraikitra momba ny teny anglisy sy ny fahafahana mahazo asa, indrindra amin’ny alalan’ny fiofanana an-tserasera. Ampifandraisinay amin’ny fifandraisana, ny fiomanana amin’ny asa ary ny tanjona matihanina ny fianarana teny.", "Ny andraikitra tena nomena ihany no avoakanay. Ny profil olona iray dia avoaka rehefa voamarina ny mombamomba azy ary nanaiky an-tsitrapo izy."],
     valuesTitle: "Fomba fiasanay", values: [["Fianarana azo ampiharina", "Ampianarina ho an’ny fifandraisana tena izy, fianarana, asa ary fandrosoana matihanina ny anglisy."], ["Fanajana sy fampiatiana", "Hajaina amim-pahamendrehana ny mpianatra, mpilatsaka an-tsitrapo, mpiara-miombon’antoka ary ny ekipa."], ["Mangarahara", "Ampitaina marina ny sarany, ny satan’ny programa, ny andraikitra ary ny filazana rehetra."], ["Fampahafantarana tompon’andraikitra", "Ny profil, sary, feo na tantaran’olona dia avoaka rehefa nahazoana fanekena mazava." ]],
-    teamTitle: "Ny ekipanay", teamIntro: "Hampiana eto ny profil ny mpikambana hafa sy mpilatsaka an-tsitrapo rehefa voamarina ny andraikiny, ny mombamomba azy ary ny safidiny momba ny famoahana.",
+    teamTitle: "Ny ekipanay", teamIntro: "Fantaro ireo matihanina mandray anjara amin’ny fiofanana manokana atolotray.",
     rolesTitle: "Andraikitra mety haseho", roles: ["Fandrindrana programa", "Fampianarana sy fanamorana anglisy", "Fanohanana mpianatra sy fitantanana", "Fanohanana amin’ny asa sy carrière", "Fifandraisana sy votoaty nomerika", "Fampandraisana anjara ny fiarahamonina sy mpilatsaka an-tsitrapo", "Fiaraha-miasa sy fifandraisana amin’ny andrim-panjakana"],
     joinTitle: "Hiditra amin’ny ekipa na hiseho eto", joinBody: "Tsy voatery hiseho ampahibemaso ny mpilatsaka an-tsitrapo na mpiara-miasa. Ny olona tsirairay no misafidy ny vaovao azo aseho momba azy ary afaka mangataka fanitsiana na fampitsaharana ny fampiasana amin’ny ho avy.", downloadLabel: "Hangataka ny taratasy profil sy fanekena amin’ny media", volunteerLabel: "Hijery asa an-tsitrapo", volunteer: "asa-an-tsitrapo.html"
   }
@@ -42,7 +42,44 @@ const leadership = {
 
 // Add only approved, fact-checked profiles. Each entry must have localized role and bio.
 // Example structure (not published): { name, portrait, width, height, en: {role, bio}, fr: {...}, mg: {...} }
-const teamMembers = [];
+const teamMembers = [
+  {
+    name: "Dr ANDRIANTSOA Francklin",
+    portrait: "../assets/dr-andriantsoa-francklin-portrait-v1.webp",
+    width: 1312,
+    height: 1199,
+    en: {
+      role: "Medical English & Healthcare Training Manager",
+      bio: "Dr ANDRIANTSOA Francklin is a medical doctor with experience in infection prevention and control, clinical care, surgery, emergency medicine, pediatrics and community healthcare. Since 2024, he has served as an Infection Prevention and Control Assistant aboard the Africa Mercy with Mercy Ships, contributing to staff training, hygiene monitoring and patient education. His experience includes general surgery at CHU Analankininina (2020–2024) and medical volunteering with Operation Smile Madagascar (2017–2023). At Alliance Anglophone, he helps lead Medical English and Healthcare training by linking medical knowledge with practical communication for health professionals and learners."
+    },
+    fr: {
+      role: "Responsable des formations en anglais médical et dans le domaine de la santé",
+      bio: "Dr ANDRIANTSOA Francklin est médecin et possède une expérience en prévention et contrôle des infections, soins cliniques, chirurgie, médecine d’urgence, pédiatrie et santé communautaire. Depuis 2024, il exerce les fonctions d’assistant en prévention et contrôle des infections à bord de l’Africa Mercy, au sein de Mercy Ships, et contribue à la formation du personnel, au suivi de l’hygiène et à l’éducation des patients. Son parcours comprend également la chirurgie générale au CHU Analankininina (2020–2024) et des missions médicales bénévoles auprès d’Operation Smile Madagascar (2017–2023). Au sein d’Alliance Anglophone, il contribue à diriger les formations en anglais médical et dans le domaine de la santé, en reliant les connaissances médicales à la communication pratique pour les professionnels et les apprenants."
+    },
+    mg: {
+      role: "Tompon’andraikitra amin’ny fiofanana amin’ny teny anglisy ara-pitsaboana sy ara-pahasalamana",
+      bio: "Dr ANDRIANTSOA Francklin dia dokotera mpitsabo, manana traikefa amin’ny fisorohana sy fanaraha-maso ny aretina mifindra, ny fikarakarana ny marary, ny fandidiana, ny fitsaboana vonjy taitra, ny fitsaboana ny ankizy ary ny fahasalamam-bahoaka. Nanomboka tamin’ny 2024, dia mpanampy amin’ny fisorohana sy fanaraha-maso ny aretina mifindra ao amin’ny Africa Mercy, an’ny Mercy Ships, izy. Mandray anjara amin’ny fanofanana ny mpiasan’ny fahasalamana, ny fanaraha-maso ny fahadiovana ary ny fanabeazana ny marary izy. Niasa tao amin’ny sampana fandidiana ankapobeny ao amin’ny CHU Analankininina (2020–2024) ary nanao asa fitsaboana an-tsitrapo niaraka tamin’ny Operation Smile Madagascar (2017–2023) koa izy. Ao amin’ny Alliance Anglophone, izy dia manampy amin’ny fitarihana ny fiofanana amin’ny teny anglisy ara-pitsaboana sy ara-pahasalamana, mampifandray ny fahalalana ara-pitsaboana amin’ny fifandraisana azo ampiharina ho an’ny mpiasan’ny fahasalamana sy ny mpianatra."
+    }
+  },
+  {
+    name: "RAMIADANARIVO Tolotra Andoniaina Joseph",
+    portrait: "../assets/joseph-ramiadanarivo-portrait-v1.webp",
+    width: 1312,
+    height: 1199,
+    en: {
+      role: "Technical English & Maintenance Training Manager",
+      bio: "Joseph RAMIADANARIVO is a maintenance and transport professional with experience in vehicle mechanics, fleet support, logistics and workshop operations. Since February 2024, he has worked with Mercy Ships in infrastructure and vehicle maintenance, contributing alongside his team leader to the management of a fleet of 30 vehicles. He also has training in vehicle mechanics, freight forwarding and logistics. At Alliance Anglophone, he helps lead Technical English and Maintenance training by connecting practical English with workplace communication, safety and real technical environments."
+    },
+    fr: {
+      role: "Responsable des formations en anglais technique et en maintenance",
+      bio: "Joseph RAMIADANARIVO est un professionnel de la maintenance et du transport possédant une expérience en mécanique automobile, appui à la gestion de flotte, logistique et opérations en atelier. Depuis février 2024, il travaille auprès de Mercy Ships dans la maintenance des infrastructures et des véhicules, participant avec son responsable à la gestion d’une flotte de 30 véhicules. Il a également suivi des formations en mécanique automobile, transit et logistique. Au sein d’Alliance Anglophone, il contribue à diriger les formations en anglais technique et en maintenance, en reliant l’anglais pratique à la communication professionnelle, à la sécurité et aux environnements techniques réels."
+    },
+    mg: {
+      role: "Tompon’andraikitra amin’ny fiofanana amin’ny teny anglisy teknika sy ny fikojakojana",
+      bio: "Joseph RAMIADANARIVO dia matihanina amin’ny fikojakojana sy fitaterana, manana traikefa amin’ny mekanika fiara, fanohanana ny fitantanana andiana fiara, lozistika ary asa eny amin’ny atrikasa. Nanomboka tamin’ny Febroary 2024, dia niasa niaraka tamin’ny Mercy Ships izy tamin’ny fikojakojana fotodrafitrasa sy fiara, ary nandray anjara niaraka tamin’ny lehiben’ny ekipany tamin’ny fitantanana fiara miisa 30. Nanaraka fiofanana momba ny mekanika fiara, ny transit ary ny lozistika koa izy. Ao amin’ny Alliance Anglophone, izy dia manampy amin’ny fitarihana ny fiofanana amin’ny teny anglisy teknika sy ny fikojakojana, mampifandray ny teny anglisy azo ampiharina amin’ny fifandraisana eny am-piasana, ny fiarovana ary ny tontolo teknika tena izy."
+    }
+  }
+];
 const labels = {
  en: {history:'Our story', founder:'Meet our founder', experience:'Years of professional experience', languages:'Working languages', languageNames:'English · French · Malagasy', expertise:'Areas of expertise', skills:['English education','Professional communication','Medical interpretation','Learner assessment','Curriculum development','Employability training'], journey:'Professional journey', jobs:[['Mercy Ships','Healthcare communication and training support'],['Mediterranean Shipping Company','English proficiency assessment · 2016'],['Ambatovy-related assignments','Multilingual industrial communication'],['HELP Madagascar','Translation and project coordination · 2010–2011']]},
  fr: {history:'Notre histoire', founder:'Rencontrez notre fondateur', experience:'Ans d’expérience professionnelle', languages:'Langues de travail', languageNames:'Anglais · Français · Malagasy', expertise:'Domaines de compétence', skills:['Enseignement de l’anglais','Communication professionnelle','Interprétation médicale','Évaluation des apprenants','Conception pédagogique','Formation à l’employabilité'], journey:'Parcours professionnel', jobs:[['Mercy Ships','Communication en santé et appui aux formations'],['Mediterranean Shipping Company','Évaluation des compétences en anglais · 2016'],['Missions liées à Ambatovy','Communication industrielle multilingue'],['HELP Madagascar','Traduction et coordination de projet · 2010–2011']]},
