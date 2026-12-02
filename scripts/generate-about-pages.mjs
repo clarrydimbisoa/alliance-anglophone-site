@@ -78,7 +78,31 @@ const teamMembers = [
       role: "Tompon’andraikitra amin’ny fiofanana amin’ny teny anglisy teknika sy ny fikojakojana",
       bio: "Joseph RAMIADANARIVO dia matihanina amin’ny fikojakojana sy fitaterana, manana traikefa amin’ny mekanika fiara, fanohanana ny fitantanana andiana fiara, lozistika ary asa eny amin’ny atrikasa. Nanomboka tamin’ny Febroary 2024, dia niasa niaraka tamin’ny Mercy Ships izy tamin’ny fikojakojana fotodrafitrasa sy fiara, ary nandray anjara niaraka tamin’ny lehiben’ny ekipany tamin’ny fitantanana fiara miisa 30. Nanaraka fiofanana momba ny mekanika fiara, ny transit ary ny lozistika koa izy. Ao amin’ny Alliance Anglophone, izy dia manampy amin’ny fitarihana ny fiofanana amin’ny teny anglisy teknika sy ny fikojakojana, mampifandray ny teny anglisy azo ampiharina amin’ny fifandraisana eny am-piasana, ny fiarovana ary ny tontolo teknika tena izy."
     }
+  },
+  {
+  "name": "Sylvain RAKOTOMAMONJY",
+  "portrait": "../assets/sylvain-rakotomamonjy-portrait-v1.webp",
+  "width": 800,
+  "height": 800,
+  "en": {
+    "role": "Audit, QHSE & Professional English Training Manager",
+    "experience": "Teaching; industrial quality and EHS management; food safety; production and packaging; preparation for certification audits; integrated management systems.",
+    "languages": "French · English",
+    "quote": "Alone, we can go fast; together, we can go further."
+  },
+  "fr": {
+    "role": "Responsable des formations en audit, QHSE et anglais professionnel",
+    "experience": "Enseignement ; management de la qualité et de l’EHS en industrie ; sécurité des aliments ; production et emballage ; préparation aux audits de certification ; systèmes de management intégrés.",
+    "languages": "Français · Anglais",
+    "quote": "Seul, on peut aller vite ; ensemble, on peut aller plus loin."
+  },
+  "mg": {
+    "role": "Tompon’andraikitra amin’ny fiofanana momba ny audit, QHSE ary teny anglisy matihanina",
+    "experience": "Fampianarana; fitantanana ny kalitao sy ny EHS eo amin’ny indostria; fiarovana ara-pahasalamana ny sakafo; famokarana sy famonosana vokatra; fiomanana amin’ny audit fanamarinana; rafitra fitantanana mirindra.",
+    "languages": "Frantsay · Anglisy",
+    "quote": "Raha irery dia afaka mandeha haingana; raha miaraka kosa dia afaka mandeha lavidavitra kokoa."
   }
+}
 ];
 const labels = {
  en: {history:'Our story', founder:'Meet our founder', experience:'Years of professional experience', languages:'Working languages', languageNames:'English · French · Malagasy', expertise:'Areas of expertise', skills:['English education','Professional communication','Medical interpretation','Learner assessment','Curriculum development','Employability training'], journey:'Professional journey', jobs:[['Mercy Ships','Healthcare communication and training support'],['Mediterranean Shipping Company','English proficiency assessment · 2016'],['Ambatovy-related assignments','Multilingual industrial communication'],['HELP Madagascar','Translation and project coordination · 2010–2011']]},
@@ -89,8 +113,8 @@ const esc = v => String(v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>
 function teamCards(lang) {
  return teamMembers.map(m => {
    const t = m[lang];
-   if (!t || !m.name || !m.portrait || !m.width || !m.height || !t.role || !t.bio) throw new Error('Incomplete approved team profile');
-   return `<article class="aa-team-card"><img src="${esc(m.portrait)}" alt="${esc(m.name)}" width="${esc(m.width)}" height="${esc(m.height)}" loading="lazy" decoding="async"><div><h3>${esc(m.name)}</h3><p class="founder-role">${esc(t.role)}</p><p>${esc(t.bio)}</p></div></article>`;
+   if (!t || !m.name || !m.portrait || !m.width || !m.height || !t.role || !(t.bio || t.experience)) throw new Error('Incomplete approved team profile');
+   return `<article class="aa-team-card"><img src="${esc(m.portrait)}" alt="${esc(m.name)}" width="${esc(m.width)}" height="${esc(m.height)}" loading="lazy" decoding="async"><div><h3>${esc(m.name)}</h3><p class="founder-role">${esc(t.role)}</p>${t.bio ? `<p>${esc(t.bio)}</p>` : `<h4>${({en:'Professional experience',fr:'Expérience professionnelle',mg:'Sehatra ananany traikefa'})[lang]}</h4><p>${esc(t.experience)}</p><p><strong>${({en:'Languages',fr:'Langues',mg:'Fiteny'})[lang]}:</strong> ${esc(t.languages)}</p><blockquote>${esc(t.quote)}</blockquote>`}</div></article>`;
  }).join('');
 }
 function page(c) {
