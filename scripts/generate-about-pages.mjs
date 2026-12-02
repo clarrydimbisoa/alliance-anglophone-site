@@ -102,7 +102,61 @@ const teamMembers = [
     "languages": "Frantsay · Anglisy",
     "quote": "Raha irery dia afaka mandeha haingana; raha miaraka kosa dia afaka mandeha lavidavitra kokoa."
   }
-}
+},
+  {
+    name: "DIMBISOA Wendy Galvin",
+    portrait: "../assets/dimbisoa-wendy-galvin-portrait-v1.webp",
+    width: 800,
+    height: 875,
+    en: {
+      role: "English Language Trainer",
+      bio: "DIMBISOA Wendy Galvin is an English Language Trainer with TEFL training completed at US English Madagascar in 2024 and a Bachelor's Degree in Law from CNTMAD (2024). Her background includes independent French-to-English translation, continued English-language development, and participation in academic projects and presentations in English. At Alliance Anglophone, she supports practical English learning, communication skills and learner confidence through structured, accessible activities. She speaks English and French fluently."
+    },
+    fr: {
+      role: "Formatrice en anglais",
+      bio: "DIMBISOA Wendy Galvin est formatrice en anglais. Elle a suivi une formation TEFL auprès de US English Madagascar en 2024 et obtenu un Bachelor en droit au CNTMAD la même année. Son parcours comprend la traduction indépendante de textes du français vers l’anglais, le perfectionnement continu de ses compétences linguistiques ainsi que sa participation à des projets et présentations académiques en anglais. Au sein d’Alliance Anglophone, elle contribue à l’apprentissage pratique de l’anglais, au développement des compétences de communication et à la confiance des apprenants. Elle parle couramment l’anglais et le français."
+    },
+    mg: {
+      role: "Mpampiofana amin’ny teny anglisy",
+      bio: "DIMBISOA Wendy Galvin dia mpampiofana amin’ny teny anglisy. Nahavita fiofanana TEFL tao amin’ny US English Madagascar tamin’ny 2024 izy ary nahazo diplaoma Bachelor amin’ny Lalàna tao amin’ny CNTMAD tamin’io taona io ihany. Anisan’ny traikefany ny fandikana lahatsoratra avy amin’ny teny frantsay ho amin’ny teny anglisy, ny fanatsarana hatrany ny fahaizany miteny anglisy, ary ny fandraisana anjara tamin’ny tetikasa sy famelabelarana akademika amin’ny teny anglisy. Ao amin’ny Alliance Anglophone, izy dia mandray anjara amin’ny fampianarana anglisy azo ampiharina, ny fampivelarana ny fahaizana mifandray ary ny fanamafisana ny fahatokisan-tenan’ny mpianatra. Mahay miteny anglisy sy frantsay tsara izy."
+    }
+  },
+  {
+    name: "Ny Aina Frédérickah Betsiahilika",
+    portrait: "../assets/ny-aina-frederickah-betsiahilika-portrait-v1.webp",
+    width: 800,
+    height: 1067,
+    en: {
+      role: "English Language Trainer & Medical Interpreter",
+      bio: "Ny Aina Frédérickah Betsiahilika is an English Language Trainer and Medical Interpreter. She holds a Licence in French Studies from the University of Barikadimy (2020) and has experience teaching English at A1–A2 levels at LTC Training Centre in Toamasina (2023–2024). From 2024 to 2026, she worked as a translator/interpreter with Africa Mercy (Mercy Ships), translating medical and administrative documents and supporting communication between local healthcare professionals and international teams. In June 2025, she also interpreted during the Safe Obstetric Course for anaesthesia nurses and anaesthesiologists. She works in Malagasy, French and English."
+    },
+    fr: {
+      role: "Formatrice en anglais et interprète médicale",
+      bio: "Ny Aina Frédérickah Betsiahilika est formatrice en anglais et interprète médicale. Elle est titulaire d’une licence en études françaises de l’Université de Barikadimy (2020). Elle a enseigné l’anglais aux niveaux A1 et A2 au centre de formation LTC de Toamasina (2023–2024). De 2024 à 2026, elle a travaillé comme traductrice-interprète auprès d’Africa Mercy (Mercy Ships), en traduisant des documents médicaux et administratifs et en facilitant la communication entre les professionnels de santé locaux et les équipes internationales. En juin 2025, elle a également assuré l’interprétation lors du Safe Obstetric Course destiné aux infirmiers anesthésistes et aux anesthésiologistes. Elle travaille en malgache, en français et en anglais."
+    },
+    mg: {
+      role: "Mpampiofana amin’ny teny anglisy sady mpandika teny am-bava ara-pitsaboana",
+      bio: "Ny Aina Frédérickah Betsiahilika dia mpampiofana amin’ny teny anglisy sady mpandika teny am-bava ara-pitsaboana. Nahazo Licence momba ny fianarana teny frantsay tao amin’ny Oniversiten’i Barikadimy izy tamin’ny 2020. Nampianatra teny anglisy tamin’ny ambaratonga A1 sy A2 tao amin’ny LTC Training Centre eto Toamasina izy nandritra ny taona 2023–2024. Nanomboka tamin’ny 2024 ka hatramin’ny 2026, niasa ho mpandika teny an-tsoratra sy am-bava niaraka tamin’ny Africa Mercy (Mercy Ships) izy, nandika antontan-taratasy ara-pitsaboana sy ara-pitantanana ary nanamora ny fifandraisana teo amin’ireo mpiasan’ny fahasalamana eto an-toerana sy ny ekipa iraisam-pirenena. Tamin’ny Jona 2025, izy koa no nandika teny nandritra ny Safe Obstetric Course ho an’ny mpitsabo mpanampy mpanao fanatoranana sy ny mpitsabo manampahaizana manokana momba ny fanatoranana. Mampiasa ny teny malagasy, frantsay ary anglisy izy."
+    }
+  },
+  {
+    name: "RAVOLAHASINA Chantiah Styveola",
+    portrait: "../assets/ravolahasina-chantiah-styveola-portrait-v1.webp",
+    width: 800,
+    height: 849,
+    en: {
+      role: "Medical Room Manager & Social Reintegration Facilitator",
+      bio: "RAVOLAHASINA Chantiah Styveola is a state-certified midwife and nurse with experience in maternal and newborn care, emergency assessment and first response, pre- and post-operative care, obstetric fistula care, community health, vaccination, and clinical supervision. Her professional experience includes Mercy Ships, the Toamasina Urban Municipality Ambulance Service, CMM Clinic, CSB1 Ambalamanasy, CSB2 Ambodiriana, IFSPA Toamasina, and Freedom from Fistula Foundation. At Alliance Anglophone, she will oversee the Medical Room, coordinating first aid, nursing care, basic health consultations and appropriate referrals. The room is designed for basic care and does not provide inpatient hospitalization. She will also facilitate the organisation's social reintegration programme."
+    },
+    fr: {
+      role: "Responsable de l’espace de soins et facilitatrice du programme de réinsertion sociale",
+      bio: "RAVOLAHASINA Chantiah Styveola est sage-femme diplômée d’État et infirmière. Elle possède une expérience en santé maternelle et néonatale, en évaluation des urgences et premiers soins, en soins pré- et postopératoires, en prise en charge des fistules obstétricales, en santé communautaire, en vaccination et en encadrement clinique. Son parcours comprend des fonctions auprès de Mercy Ships, du service d’ambulance de la Commune urbaine de Toamasina, de la Clinique CMM, du CSB1 d’Ambalamanasy, du CSB2 d’Ambodiriana, de l’IFSPA Toamasina et de Freedom from Fistula Foundation. Au sein d’Alliance Anglophone, elle sera responsable de l’espace de soins, où seront coordonnés les premiers secours, les soins infirmiers, les consultations de santé de base et l’orientation vers les services appropriés. Cet espace n’est pas destiné à l’hospitalisation. Elle facilitera également le programme de réinsertion sociale."
+    },
+    mg: {
+      role: "Tompon’andraikitra amin’ny efitra fikarakarana ara-pahasalamana sy mpanamora ny fandaharan’asa fampidirana indray eo amin’ny fiarahamonina",
+      bio: "RAVOLAHASINA Chantiah Styveola dia mpampivelona nahazo diplaoma ara-panjakana sady mpitsabo mpanampy. Manana traikefa amin’ny fikarakarana ny reny sy ny zaza vao teraka, fanombanana ny tranga maika sy ny vonjy taitra voalohany, fikarakarana alohan’ny sy aorian’ny fandidiana, fikarakarana ny fistule obstétricale, fahasalamam-bahoaka, fanaovam-baksiny ary fanaraha-maso ireo mpiofana ara-pahasalamana izy. Anisan’ny sehatra niasany ny Mercy Ships, ny Sampan-draharahan’ny Ambulance ao amin’ny Kaominina Ambonivohitr’i Toamasina, ny CMM Clinic, ny CSB1 Ambalamanasy, ny CSB2 Ambodiriana, ny IFSPA Toamasina ary ny Freedom from Fistula Foundation. Ao amin’ny Alliance Anglophone, izy no hiandraikitra ny efitra fikarakarana ara-pahasalamana, izay handrindra ny vonjy taitra voalohany, ny fikarakarana ataon’ny mpitsabo mpanampy, ny fakan-kevitra ara-pahasalamana fototra ary ny fanoroana ireo marary any amin’ny sampan-draharaha ara-pahasalamana mifanaraka amin’ny filàny. Tsy natao hampidirana marary hopitaly io toerana io. Izy koa no hanamora ny fandaharan’asa fampidirana indray eo amin’ny fiarahamonina."
+    }
+  }
 ];
 const labels = {
  en: {history:'Our story', founder:'Meet our founder', experience:'Years of professional experience', languages:'Working languages', languageNames:'English · French · Malagasy', expertise:'Areas of expertise', skills:['English education','Professional communication','Medical interpretation','Learner assessment','Curriculum development','Employability training'], journey:'Professional journey', jobs:[['Mercy Ships','Healthcare communication and training support'],['Mediterranean Shipping Company','English proficiency assessment · 2016'],['Ambatovy-related assignments','Multilingual industrial communication'],['HELP Madagascar','Translation and project coordination · 2010–2011']]},
