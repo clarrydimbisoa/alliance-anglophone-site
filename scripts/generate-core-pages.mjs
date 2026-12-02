@@ -326,6 +326,90 @@ function renderHome(language, c) {
 }
 
 
+const auditAcademy = {
+  "en": {
+    "title": "Audit & QHSE Training Academy",
+    "status": "Proposed training division · In development",
+    "lead": "Learn to audit. Communicate with confidence. Develop practical skills informed by international standards.",
+    "flag": "Practical Internal Auditor Training",
+    "desc": "For students, job seekers, supervisors and professionals. Learn audit planning, interviews, evidence collection, nonconformities, reporting, corrective actions and follow-up through practical simulations.",
+    "tracks": [
+      [
+        "Audit fundamentals and practical techniques",
+        "Planning, checklists, interviews, evidence, reporting and follow-up."
+      ],
+      [
+        "QHSE management",
+        "Quality, occupational health and safety, environment, risk assessment and continuous improvement."
+      ],
+      [
+        "Management systems and food safety",
+        "Planned topics include ISO 9001, ISO 14001, ISO 45001, ISO 19011 guidance, FSSC 22000 and BRCGS Packaging Materials."
+      ],
+      [
+        "Integrated Professional English",
+        "Audit vocabulary, interviews, safety instructions, technical documents and report writing throughout training."
+      ]
+    ],
+    "note": "Course dates, fees, entry requirements and certificate arrangements are not yet confirmed. These are proposed training programmes, not accredited auditor qualifications.",
+    "cta": "Ask about future training"
+  },
+  "fr": {
+    "title": "Académie de formation en audit et QHSE",
+    "status": "Pôle de formation en préparation",
+    "lead": "Apprendre à auditer. Communiquer avec confiance. Développer des compétences pratiques inspirées des référentiels internationaux.",
+    "flag": "Formation pratique à l’audit interne",
+    "desc": "Pour les étudiants, demandeurs d’emploi, superviseurs et professionnels. Planification, entretiens, collecte de preuves, non-conformités, rapports, actions correctives et suivi à travers des simulations.",
+    "tracks": [
+      [
+        "Fondamentaux et techniques pratiques d’audit",
+        "Planification, listes de contrôle, entretiens, preuves, rapports et suivi."
+      ],
+      [
+        "Management QHSE",
+        "Qualité, santé et sécurité au travail, environnement, évaluation des risques et amélioration continue."
+      ],
+      [
+        "Systèmes de management et sécurité des aliments",
+        "Thèmes envisagés : ISO 9001, ISO 14001, ISO 45001, lignes directrices ISO 19011, FSSC 22000 et BRCGS Packaging Materials."
+      ],
+      [
+        "Anglais professionnel intégré",
+        "Terminologie d’audit, entretiens, consignes de sécurité, documents techniques et rédaction de rapports tout au long de la formation."
+      ]
+    ],
+    "note": "Les dates, tarifs, conditions d’admission et modalités de certification restent à confirmer. Ces formations envisagées ne constituent pas des qualifications d’auditeur accréditées.",
+    "cta": "Se renseigner sur les futures formations"
+  },
+  "mg": {
+    "title": "Akademia fiofanana momba ny audit sy QHSE",
+    "status": "Sehatra fiofanana eo am-panomanana",
+    "lead": "Mianara manao audit, mifandraisa amim-pahatokisana ary ampitomboy ny fahaiza-manao mifanaraka amin’ny tari-dalana iraisam-pirenena.",
+    "flag": "Fiofanana azo ampiharina momba ny audit anatiny",
+    "desc": "Ho an’ny mpianatra, mpitady asa, mpanara-maso ary matihanina. Fandaminana audit, dinidinika, fanangonana porofo, tsy fanarahan-dalàna na fenitra, tatitra, fanitsiana ary fanaraha-maso amin’ny alalan’ny fanazarana.",
+    "tracks": [
+      [
+        "Fototra sy teknika fanaovana audit",
+        "Fandaminana, lisitra fanamarinana, dinidinika, porofo, tatitra ary fanaraha-maso."
+      ],
+      [
+        "Fitantanana QHSE",
+        "Kalitao, fahasalamana sy fiarovana amin’ny asa, tontolo iainana, fanombanana loza ary fanatsarana mitohy."
+      ],
+      [
+        "Rafitra fitantanana sy fiarovana ara-pahasalamana ny sakafo",
+        "Lohahevitra kasaina: ISO 9001, ISO 14001, ISO 45001, tari-dalana ISO 19011, FSSC 22000 ary BRCGS Packaging Materials."
+      ],
+      [
+        "Teny anglisy matihanina ampidirina amin’ny fiofanana",
+        "Voambolana audit, dinidinika, toromarika fiarovana, antontan-taratasy teknika ary fanoratana tatitra."
+      ]
+    ],
+    "note": "Mbola hofaritana ny daty, sarany, fepetra fidirana ary fanamarinana. Tsy mari-pahaizana ofisialy ho an’ny auditeur ireo fiofanana kasaina ireo.",
+    "cta": "Manontany momba ny fiofanana ho avy"
+  }
+};
+
 function renderPrograms(language, c) {
   const g = growthCopy[language];
   const cardFor = (index) => {
@@ -333,8 +417,10 @@ function renderPrograms(language, c) {
     return `<article class="program-card"><span class="tag">${tag}</span><h3>${name}</h3><p>${description}</p><a class="btn btn-primary" data-event="program_select" href="${c.links.registration}?programme=${encodeURIComponent(name)}">${c.home.register}</a></article>`;
   };
   const families = g.families.map(([id, title, body, indices]) => `<section class="program-family" id="${id}"><div class="section-title"><h2>${title}</h2><p>${body}</p></div><p class="swipe-hint">${g.familySwipe}</p><div class="program-grid swipe-track">${indices.map(cardFor).join("\n")}</div></section>`).join("\n");
+  const a = auditAcademy[language];
+  const academy = `<section class="program-family" id="audit-qhse"><div class="section-title"><span class="tag">${a.status}</span><h2>${a.title}</h2><p>${a.lead}</p></div><article class="card"><h3>${a.flag}</h3><p>${a.desc}</p></article><div class="program-grid">${a.tracks.map(([title,body])=>`<article class="card"><h3>${title}</h3><p>${body}</p></article>`).join('')}</div><div class="trust-note"><p>${a.note}</p><a class="btn btn-primary" href="${c.links.contact}">${a.cta}</a></div></section>`;
   const jump = g.families.map(([id, title]) => `<a href="#${id}">${title.replace(/^\d+\.\s*/, "")}</a>`).join("");
-  return `<main id="main-content"><section class="page-hero"><h1>${g.programsTitle}</h1><p>${g.programsLead}</p></section><section class="section-white"><nav class="family-jump" aria-label="${g.programsTitle}">${jump}</nav></section>${families}<section><div class="trust-note">${c.home.trust}</div><div class="btn-row" style="margin-top:24px"><a class="btn btn-primary" data-event="pricing_view" href="${c.links.pricing}">${c.home.viewPricing}</a><a class="btn btn-secondary" data-event="partner_interest" href="${g.links.partners}">${g.partnerCta}</a></div></section></main>`;
+  return `<main id="main-content"><section class="page-hero"><h1>${g.programsTitle}</h1><p>${g.programsLead}</p></section><section class="section-white"><nav class="family-jump" aria-label="${g.programsTitle}"><a href="#audit-qhse">${a.title}</a>${jump}</nav></section>${academy}${families}<section><div class="trust-note">${c.home.trust}</div><div class="btn-row" style="margin-top:24px"><a class="btn btn-primary" data-event="pricing_view" href="${c.links.pricing}">${c.home.viewPricing}</a><a class="btn btn-secondary" data-event="partner_interest" href="${g.links.partners}">${g.partnerCta}</a></div></section></main>`;
 }
 
 function renderPricing(language, c) {
