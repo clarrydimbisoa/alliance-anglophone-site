@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
       close: "Fermer",
       skip: "Aller au contenu principal",
       whatsapp: "Contacter Alliance Anglophone sur WhatsApp",
-      stickyLabel: "Nouvelle cohorte · Premier lundi de chaque mois",
+      stickyLabel: "Cohortes dès février 2027 · En ligne et en présentiel à Toamasina",
       stickyCta: "Demander une place"
     },
     en: {
@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
       close: "Close",
       skip: "Skip to main content",
       whatsapp: "Contact Alliance Anglophone on WhatsApp",
-      stickyLabel: "New online cohort · First Monday of every month",
+      stickyLabel: "Cohorts from February 2027 · Online and in-person in Toamasina",
       stickyCta: "Request a place"
     },
     mg: {
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
       close: "Akatona",
       skip: "Mandehana any amin’ny votoaty lehibe",
       whatsapp: "Hifandray amin’ny Alliance Anglophone amin’ny WhatsApp",
-      stickyLabel: "Cohorte vaovao en ligne · Alatsinainy voalohany amin’ny volana",
+      stickyLabel: "Cohorte manomboka amin’ny Febroary 2027 · An-tserasera sy mivantana eto Toamasina",
       stickyCta: "Hangataka toerana"
     }
   };

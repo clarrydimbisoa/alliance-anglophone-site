@@ -41,7 +41,9 @@ for (const path of primary) {
   assert(!/(?:pilot 2026 price|tarif pilote 2026|vidiny pilote 2026)/i.test(html), `${file}: temporary pilot-price wording remains`);
   assert(!/(?:another September 2026 cohort|cohorte de novembre 2026|cohorte hafa amin’ny Septambra 2026|7 September 2026|7 septembre 2026|7 Septambra 2026)/i.test(html), `${file}: date-specific launch wording remains`);
   assert(!/(?:scheduled cohort|cohortes planifiées|cohorte voalahatra)/i.test(html), `${file}: vague cohort schedule remains`);
-  assert(/first Monday of every month|premier lundi de chaque mois|Alatsinainy voalohany amin’ny volana/i.test(html), `${file}: monthly first-Monday cohort schedule is missing`);
+  assert(/early February 2027|début février 2027|fiandohan’ny Febroary 2027/i.test(html), `${file}: February 2027 monthly cohort schedule is missing`);
+  assert(/first Monday|premier lundi|Alatsinainy voalohany|in-person classes are not planned|cours en présentiel ne sont pas prévus|tsy mbola kasaina amin’ity taona ity|online-first/i.test(html) === false, `${file}: outdated delivery or first-Monday wording remains`);
+  assert(/in-person classes in Toamasina|cours en présentiel à Toamasina|fampianarana mivantana eto Toamasina/i.test(html), `${file}: online and Toamasina in-person formats are not visible`);
   if (!pricingPages.has(file)) assert(!tuitionAmount.test(html), `${file}: numerical tuition must appear only on the pricing page`);
 
   const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), (match) => match[1]);
@@ -80,7 +82,7 @@ for (const file of ["fr/tarifs.html", "en/pricing.html", "mg/saram-piofanana.htm
 
 for (const file of ["fr/inscription.html", "en/registration.html", "mg/fisoratana.html"]) {
   const html = readFileSync(join(root, file), "utf8");
-  assert((html.match(/<option/g) || []).length === 85, `${file}: registration choices are not in parity`);
+  assert((html.match(/<option/g) || []).length === 86, `${file}: registration choices are not in parity`);
   assert((html.match(/class="quick-path-card/g) || []).length === 2, `${file}: expected General English and specialist quick paths`);
   assert(!html.includes("trial-closed-status"), `${file}: closed-trial status should not be public`);
   assert(/<details class="full-registration">/.test(html), `${file}: detailed registration form should remain available`);
@@ -90,8 +92,8 @@ for (const file of ["fr/inscription.html", "en/registration.html", "mg/fisoratan
   }
   assert(!/<a href="[^"]+">(?:privacy|terms|confidentialite|conditions|tsiambaratelo|fepetra)\.html<\/a>/i.test(html), `${file}: raw filename used as consent-link label`);
   assert(/<aside class="side-card">[\s\S]*?href="https:\/\/wa\.me\/261349201200"/i.test(html), `${file}: help CTA must open WhatsApp`);
-  assert(/Next cohort.+first Monday|Prochaine cohorte.+premier lundi|Cohorte manaraka.+Alatsinainy voalohany/i.test(html), `${file}: missing first-Monday next-cohort choice`);
-  assert(/later monthly cohort|Cohorte d’un mois ultérieur|Cohorte amin’ny volana any aoriana/i.test(html), `${file}: missing later monthly-cohort choice`);
+  assert(/Next cohort.+early February 2027|Prochaine cohorte.+début février 2027|Cohorte manaraka.+fiandohan’ny Febroary 2027/i.test(html), `${file}: missing February 2027 next-cohort choice`);
+  assert(/later monthly cohort|Cohorte d’un mois ultérieur|Cohorte amin’ny volana manaraka/i.test(html), `${file}: missing later monthly-cohort choice`);
   assert(/Flexible start|Date flexible|Daty malalaka/i.test(html), `${file}: missing flexible-start choice`);
   const pricingHref = file.startsWith("fr/") ? "tarifs.html" : file.startsWith("en/") ? "pricing.html" : "saram-piofanana.html";
   assert((html.match(new RegExp(`class="quick-path-price-link" href="${pricingHref}"`, "g")) || []).length === 2, `${file}: quick paths must link to the single pricing source`);
@@ -110,7 +112,7 @@ for (const file of ["fr/index.html", "en/index.html", "mg/index.html"]) {
   const html = readFileSync(join(root, file), "utf8");
   assert((html.match(/https:\/\/wa\.me\/261349201200\?text=/g) || []).length >= 2, `${file}: paid-course calls to action must use prepared WhatsApp messages`);
   assert(!html.includes("trial-closed-status"), `${file}: closed-trial status should not be public`);
-  assert((html.match(/class="faq-item/g) || []).length === 4, `${file}: expected four concise FAQ items`);
+  assert((html.match(/class="faq-item/g) || []).length === 5, `${file}: expected five concise FAQ items`);
   assert(/year-round|toute l’année|mandritra ny taona/i.test(html), `${file}: evergreen registration wording is not visible`);
   const approvedPositioning = file.startsWith("fr/")
     ? "L’anglais pour le travail, les opportunités et la progression professionnelle."
