@@ -65,9 +65,9 @@ const socialForPage = {
 };
 
 const scheduleFooter = {
-  fr: "Anglais pratique pour les études, le travail et la communication professionnelle. Nouvelle cohorte en ligne le premier lundi de chaque mois.",
-  en: "Practical English for study, work, and professional communication. New online cohort on the first Monday of every month.",
-  mg: "Anglisy azo ampiasaina amin’ny fianarana, asa ary fifandraisana matihanina. Cohorte vaovao en ligne amin’ny Alatsinainy voalohany amin’ny volana."
+  fr: "Anglais pratique pour les études, le travail et la communication professionnelle. Formations en ligne et cours en présentiel à Toamasina. Nouvelles cohortes dès début février 2027, puis au début de chaque mois.",
+  en: "Practical English for study, work, and professional communication. Online learning and in-person classes in Toamasina. New cohorts begin in early February 2027, then in the first days of each month.",
+  mg: "Anglisy azo ampiasaina amin’ny fianarana, asa ary fifandraisana matihanina. Fiofanana an-tserasera sy fampianarana mivantana eto Toamasina. Hanomboka amin’ny fiandohan’ny Febroary 2027 ny cohorte vaovao, ary hitohy amin’ny fiandohan’ny volana tsirairay aorian’izany."
 };
 
 const footerLabels = {
@@ -253,18 +253,18 @@ for (const file of htmlFiles) {
     .replaceAll("Toetry ny fiofanana :</strong> misokatra ny fisoratana ary manomboka ny 7 Septambra 2026 ny cours en ligne.", "Toetry ny fiofanana :</strong> atao amin’ny cohorte voalahatra ny cours en ligne.");
 
   content = content
-    .replaceAll("Alliance Anglophone is currently preparing its online learning offer.", "Alliance Anglophone organises new online cohorts beginning on the first Monday of every month.")
-    .replaceAll("Alliance Anglophone is currently preparing its online English programs.", "Alliance Anglophone organises new online English cohorts beginning on the first Monday of every month.")
-    .replaceAll("Online courses are organised by scheduled cohort.", "New online cohorts begin on the first Monday of every month.")
-    .replaceAll("Online classes:</strong> organised by scheduled cohort", "Online classes:</strong> new cohort on the first Monday of every month")
-    .replaceAll("Alliance Anglophone organise ses formations en ligne par cohortes planifiées.", "Alliance Anglophone organise de nouvelles cohortes en ligne qui commencent le premier lundi de chaque mois.")
-    .replaceAll("Alliance Anglophone organise ses cours d’anglais en ligne par cohortes planifiées.", "Alliance Anglophone organise de nouvelles cohortes d’anglais en ligne qui commencent le premier lundi de chaque mois.")
-    .replaceAll("Les cours en ligne sont organisés par cohortes planifiées.", "Les nouvelles cohortes en ligne commencent le premier lundi de chaque mois.")
-    .replaceAll("Cours en ligne :</strong> bientôt disponibles", "Cours en ligne :</strong> nouvelle cohorte le premier lundi de chaque mois")
-    .replaceAll("Alliance Anglophone dia manomana ny fiofanana en ligne amin’izao fotoana izao.", "Ny Alliance Anglophone dia manomana cohorte vaovao en ligne manomboka amin’ny Alatsinainy voalohany amin’ny volana.")
-    .replaceAll("Alliance Anglophone dia manomana ny programa teny anglisy an-tserasera.", "Ny Alliance Anglophone dia manomana cohorte vaovao amin’ny teny anglisy an-tserasera manomboka amin’ny Alatsinainy voalohany amin’ny volana.")
-    .replaceAll("Cohorte voalahatra no anaovana ny cours en ligne.", "Manomboka amin’ny Alatsinainy voalohany amin’ny volana ny cohorte vaovao en ligne.")
-    .replaceAll("Cours en ligne :</strong> atao amin’ny cohorte voalahatra", "Cours en ligne :</strong> cohorte vaovao amin’ny Alatsinainy voalohany amin’ny volana");
+    .replaceAll("Alliance Anglophone is currently preparing its online learning offer.", "Alliance Anglophone offers online learning opportunities and in-person classes in Toamasina. New cohorts begin in the first days of each month, starting in February 2027.")
+    .replaceAll("Alliance Anglophone is currently preparing its online English programs.", "Alliance Anglophone offers online learning opportunities and in-person classes in Toamasina. New cohorts begin in the first days of each month, starting in February 2027.")
+    .replaceAll("Online courses are organised by scheduled cohort.", "Online learning and in-person classes are available in Toamasina. New cohorts begin in the first days of each month, starting in February 2027.")
+    .replaceAll("Online classes:</strong> organised by scheduled cohort", "Online and in-person classes in Toamasina:</strong> new cohorts begin in the first days of each month, starting in February 2027")
+    .replaceAll("Alliance Anglophone organise ses formations en ligne par cohortes planifiées.", "Alliance Anglophone propose des formations en ligne et des cours en présentiel à Toamasina. De nouvelles cohortes démarrent dans les premiers jours de chaque mois, à partir de février 2027.")
+    .replaceAll("Alliance Anglophone organise ses cours d’anglais en ligne par cohortes planifiées.", "Alliance Anglophone propose des formations en ligne et des cours en présentiel à Toamasina. De nouvelles cohortes démarrent dans les premiers jours de chaque mois, à partir de février 2027.")
+    .replaceAll("Les cours en ligne sont organisés par cohortes planifiées.", "Les formations en ligne et les cours en présentiel sont proposés à Toamasina. De nouvelles cohortes démarrent dans les premiers jours de chaque mois, à partir de février 2027.")
+    .replaceAll("Cours en ligne :</strong> bientôt disponibles", "Formations en ligne et cours en présentiel à Toamasina :</strong> nouvelles cohortes dès début février 2027, puis au début de chaque mois")
+    .replaceAll("Alliance Anglophone dia manomana ny fiofanana en ligne amin’izao fotoana izao.", "Ny Alliance Anglophone dia manolotra fiofanana an-tserasera sy fampianarana mivantana eto Toamasina. Hanomboka amin’ny fiandohan’ny volana tsirairay ny cohorte vaovao, manomboka amin’ny Febroary 2027.")
+    .replaceAll("Alliance Anglophone dia manomana ny programa teny anglisy an-tserasera.", "Ny Alliance Anglophone dia manolotra fiofanana an-tserasera sy fampianarana mivantana eto Toamasina. Hanomboka amin’ny fiandohan’ny volana tsirairay ny cohorte vaovao, manomboka amin’ny Febroary 2027.")
+    .replaceAll("Cohorte voalahatra no anaovana ny cours en ligne.", "Misy fiofanana an-tserasera sy fampianarana mivantana eto Toamasina. Hanomboka amin’ny fiandohan’ny volana tsirairay ny cohorte vaovao, manomboka amin’ny Febroary 2027.")
+    .replaceAll("Cours en ligne :</strong> atao amin’ny cohorte voalahatra", "Fiofanana an-tserasera sy fampianarana mivantana eto Toamasina :</strong> cohorte vaovao manomboka amin’ny fiandohan’ny Febroary 2027, ary amin’ny fiandohan’ny volana tsirairay aorian’izany");
 
   content = content.replace(/<img src="\.\.\/assets\/logo-v2\.webp" alt="([^"]*)">/g, '<img src="../assets/logo-v2.webp" alt="$1" width="56" height="56" decoding="async">');
   content = content.replace(/<a([^>]*target="_blank"(?![^>]*\brel=)[^>]*)>/g, '<a$1 rel="noopener noreferrer">');
