@@ -16,6 +16,7 @@ const allFiles = walk(root);
 const htmlFiles = allFiles.filter((file) => file.endsWith(".html"));
 const primary = htmlFiles.filter((file) => /\/(fr|en|mg)\//.test(file));
 const pricingPages = new Set(["fr/tarifs.html", "en/pricing.html", "mg/saram-piofanana.html"]);
+const secondChancePages = new Set(["fr/seconde-chance.html", "en/second-chance.html", "mg/fahafahana-faharoa.html"]);
 const tuitionAmount = /\b\d{2,3}(?:[ ,.\u00a0]|&nbsp;)*000\s*Ar\b/i;
 
 for (const path of primary) {
@@ -34,6 +35,8 @@ for (const path of primary) {
   assert(html.includes('property="og:image"'), `${file}: missing Open Graph image`);
   assert(!/EnglishSkillsBooster|logo\.JPG|flag-(?:fr|us|mg)\.png|assets\/style\.css|mobile-nav\.js/i.test(html), `${file}: stale branding or asset reference`);
   assert(!/opening soon|currently being prepared|next two months|kasaina hisokatra tsy ho ela|ho avy tsy ho ela/i.test(html), `${file}: stale launch timing`);
+  assert(!/first Monday of every month|premier lundi de chaque mois|Alatsinainy voalohany amin’ny volana|in-person classes are not planned|les cours en présentiel ne sont pas prévus|tsy mbola kasaina amin’ity taona ity/i.test(html), `${file}: outdated class format or cohort wording remains`);
+  assert(!/Lot 120 CMM|physical learning hub is under preparation|futur centre physique.*préparation|centre physique.*eo am-panomanana/i.test(html), `${file}: private venue or preparation details must not be public`);
   assert(!/(?<!\d)50(?:[ ,.\u00a0]|&nbsp;)*000\s*Ar/i.test(html), `${file}: discontinued 50,000 Ar launch price remains`);
   assert(!/(?:15|22|29) (?:August|août|Aogositra) 2026/i.test(html), `${file}: obsolete August sample-lesson date remains`);
   assert(!html.includes("js-trial-cta"), `${file}: active free-trial registration link remains`);
@@ -41,9 +44,7 @@ for (const path of primary) {
   assert(!/(?:pilot 2026 price|tarif pilote 2026|vidiny pilote 2026)/i.test(html), `${file}: temporary pilot-price wording remains`);
   assert(!/(?:another September 2026 cohort|cohorte de novembre 2026|cohorte hafa amin’ny Septambra 2026|7 September 2026|7 septembre 2026|7 Septambra 2026)/i.test(html), `${file}: date-specific launch wording remains`);
   assert(!/(?:scheduled cohort|cohortes planifiées|cohorte voalahatra)/i.test(html), `${file}: vague cohort schedule remains`);
-  assert(/early February 2027|début février 2027|fiandohan’ny Febroary 2027/i.test(html), `${file}: February 2027 monthly cohort schedule is missing`);
-  assert(/first Monday|premier lundi|Alatsinainy voalohany|in-person classes are not planned|cours en présentiel ne sont pas prévus|tsy mbola kasaina amin’ity taona ity|online-first/i.test(html) === false, `${file}: outdated delivery or first-Monday wording remains`);
-  assert(/in-person classes in Toamasina|cours en présentiel à Toamasina|fampianarana mivantana eto Toamasina/i.test(html), `${file}: online and Toamasina in-person formats are not visible`);
+  if (!secondChancePages.has(file)) assert(/early February 2027|début février 2027|fiandohan’ny Febroary 2027/i.test(html), `${file}: February 2027 monthly cohort schedule is missing`);
   if (!pricingPages.has(file)) assert(!tuitionAmount.test(html), `${file}: numerical tuition must appear only on the pricing page`);
 
   const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), (match) => match[1]);
@@ -112,7 +113,7 @@ for (const file of ["fr/index.html", "en/index.html", "mg/index.html"]) {
   const html = readFileSync(join(root, file), "utf8");
   assert((html.match(/https:\/\/wa\.me\/261349201200\?text=/g) || []).length >= 2, `${file}: paid-course calls to action must use prepared WhatsApp messages`);
   assert(!html.includes("trial-closed-status"), `${file}: closed-trial status should not be public`);
-  assert((html.match(/class="faq-item/g) || []).length === 5, `${file}: expected five concise FAQ items`);
+  assert((html.match(/class="faq-item/g) || []).length === 4, `${file}: expected four concise FAQ items`);
   assert(/year-round|toute l’année|mandritra ny taona/i.test(html), `${file}: evergreen registration wording is not visible`);
   const approvedPositioning = file.startsWith("fr/")
     ? "L’anglais pour le travail, les opportunités et la progression professionnelle."
@@ -122,6 +123,24 @@ for (const file of ["fr/index.html", "en/index.html", "mg/index.html"]) {
   assert(html.includes(approvedPositioning), `${file}: approved homepage positioning is missing`);
 }
 
+
+const formatPages = {
+  fr: ["fr/index.html", "fr/mission.html", "fr/contact.html"],
+  en: ["en/index.html", "en/mission.html", "en/contact.html"],
+  mg: ["mg/index.html", "mg/iraka.html", "mg/fifandraisana.html"]
+};
+const formatPatterns = {
+  fr: /en ligne et en présentiel à Toamasina/i,
+  en: /online learning and in-person classes in Toamasina/i,
+  mg: /en ligne sy mivantana eto Toamasina/i
+};
+for (const [language, files] of Object.entries(formatPages)) {
+  for (const file of files) {
+    const html = readFileSync(join(root, file), "utf8");
+    assert(formatPatterns[language].test(html), `${file}: online and in-person delivery in Toamasina is missing`);
+    assert(/early February 2027|début février 2027|fiandohan’ny Febroary 2027/i.test(html), `${file}: February 2027 cohort schedule is missing`);
+  }
+}
 
 for (const file of ["fr/partenaires.html", "en/partners.html", "mg/mpiara-miombon-antoka.html"]) {
   const html = readFileSync(join(root, file), "utf8");
@@ -153,7 +172,7 @@ for (const file of ["fr/merci.html", "en/thank-you.html", "mg/misaotra.html"]) {
 }
 
 const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
-assert((sitemap.match(/<url>/g) || []).length === 37, "sitemap.xml: expected 37 URLs");
+assert((sitemap.match(/<url>/g) || []).length === 40, "sitemap.xml: expected 40 URLs");
 assert(!/<priority>|<changefreq>|2026-06-05/.test(sitemap), "sitemap.xml: stale or ignored metadata remains");
 assert(existsSync(join(root, "404.html")), "Missing multilingual 404 page");
 
@@ -177,6 +196,21 @@ for (const path of primary) {
 for (const [lang, name] of Object.entries(aboutPages)) {
   assert(existsSync(join(root, lang, name)), `Missing About Us page ${lang}/${name}`);
   assert(sitemap.includes(`<loc>https://allianceanglophone.mg/${lang}/${name}</loc>`), `Missing About Us sitemap URL ${lang}/${name}`);
+}
+
+const secondChanceNames = { en: "second-chance.html", fr: "seconde-chance.html", mg: "fahafahana-faharoa.html" };
+const secondChanceLabels = { en: "Second Chance", fr: "Seconde chance", mg: "Fahafahana faharoa" };
+for (const [lang, name] of Object.entries(secondChanceNames)) {
+  const file = `${lang}/${name}`;
+  const html = readFileSync(join(root, file), "utf8");
+  const header = html.match(/<header\b[\s\S]*?<\/header>/i)?.[0] || "";
+  assert(existsSync(join(root, file)), `Missing Second Chance page ${file}`);
+  assert(header.includes(`href="${name}">${secondChanceLabels[lang]}</a>`), `${file}: missing Second Chance navigation`);
+  assert(sitemap.includes(`<loc>https://allianceanglophone.mg/${file}</loc>`), `${file}: missing sitemap URL`);
+  assert(html.includes("data-event=\"second_chance_applicant\""), `${file}: missing applicant contact action`);
+  assert(html.includes("data-event=\"second_chance_sponsor\""), `${file}: missing sponsor contact action`);
+  assert(/waiting list|liste d’attente|lisitra fiandrasana/i.test(html), `${file}: missing sponsorship waiting-list explanation`);
+  assert(/prior (?:consent|agreement)|accord préalable|nanaiky/i.test(html), `${file}: missing privacy safeguard`);
 }
 
 const robots = readFileSync(join(root, "robots.txt"), "utf8");

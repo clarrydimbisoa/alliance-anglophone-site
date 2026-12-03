@@ -1,0 +1,73 @@
+/* Second Chance: clear, accessible and photo-free visual treatment. */
+.second-chance-page .second-chance-hero {
+  background: linear-gradient(135deg, #062b63 0%, #0f4fbf 72%, #173d77 100%);
+  color: #fff;
+}
+.second-chance-page .second-chance-hero .hero-kicker {
+  color: #f3d47c;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.second-chance-page .second-chance-hero h1 {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.second-chance-page .second-chance-hero > p:not(.hero-kicker):not(.second-chance-note) {
+  max-width: 940px;
+}
+.second-chance-actions,
+.second-chance-sponsor-action {
+  justify-content: center;
+  margin-top: 24px;
+}
+.second-chance-note {
+  max-width: 920px;
+  margin: 24px auto 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 10px;
+  background: rgba(0,0,0,.14);
+  font-size: .95rem !important;
+}
+.second-chance-steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.scenario-card {
+  border-top-color: #d8aa2b;
+}
+.safeguards-box {
+  max-width: 1080px;
+}
+.safeguards-box ul {
+  padding-left: 22px;
+  margin-bottom: 0;
+}
+.safeguards-box li {
+  margin: 0 0 10px;
+}
+.second-chance-entry {
+  border-top: 1px solid #e5eaf2;
+}
+.second-chance-entry .section-title {
+  margin-bottom: 0;
+}
+.second-chance-entry .btn {
+  margin-top: 18px;
+}
+.second-chance-page .highlight .section-title p,
+.second-chance-page .cta p {
+  max-width: 940px;
+}
+@media (max-width: 1000px) {
+  .second-chance-steps,
+  .scenario-grid {
+    grid-template-columns: 1fr;
+  }
+}

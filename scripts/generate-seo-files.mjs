@@ -13,6 +13,7 @@ const groups = {
   volunteer: { fr: "fr/benevolat.html", en: "en/volunteer.html", mg: "mg/asa-an-tsitrapo.html" },
   registration: { fr: "fr/inscription.html", en: "en/registration.html", mg: "mg/fisoratana.html" },
   contact: { fr: "fr/contact.html", en: "en/contact.html", mg: "mg/fifandraisana.html" },
+  secondChance: { fr: "fr/seconde-chance.html", en: "en/second-chance.html", mg: "mg/fahafahana-faharoa.html" },
   privacy: { fr: "fr/confidentialite.html", en: "en/privacy.html", mg: "mg/tsiambaratelo.html" },
   terms: { fr: "fr/conditions.html", en: "en/terms.html", mg: "mg/fepetra.html" }
 };

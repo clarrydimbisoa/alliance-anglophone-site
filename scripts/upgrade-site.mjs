@@ -20,6 +20,7 @@ const equivalents = {
   "volunteer": { fr: "benevolat.html", en: "volunteer.html", mg: "asa-an-tsitrapo.html" },
   "registration": { fr: "inscription.html", en: "registration.html", mg: "fisoratana.html" },
   "contact": { fr: "contact.html", en: "contact.html", mg: "fifandraisana.html" },
+  secondChance: { fr: "seconde-chance.html", en: "second-chance.html", mg: "fahafahana-faharoa.html" },
   "thank-you": { fr: "merci.html", en: "thank-you.html", mg: "misaotra.html" },
   "privacy": { fr: "confidentialite.html", en: "privacy.html", mg: "tsiambaratelo.html" },
   "terms": { fr: "conditions.html", en: "terms.html", mg: "fepetra.html" }
@@ -43,6 +44,7 @@ const heroForPage = {
   volunteer: "hero-volunteer-v1.webp",
   registration: "hero-registration-v1.webp",
   contact: "hero-contact-v1.webp",
+  secondChance: "hero-home-v2.webp",
   "thank-you": "hero-thankyou-v1.webp",
   privacy: "hero-contact-v1.webp",
   terms: "hero-contact-v1.webp"
@@ -59,15 +61,16 @@ const socialForPage = {
   volunteer: "social-preview-volunteer-v1.jpg",
   registration: "social-preview-registration-v1.jpg",
   contact: "social-preview-contact-v1.jpg",
+  secondChance: "social-preview-options-v1.jpg",
   "thank-you": "social-preview-thankyou-v1.jpg",
   privacy: "social-preview-contact-v1.jpg",
   terms: "social-preview-contact-v1.jpg"
 };
 
 const scheduleFooter = {
-  fr: "Anglais pratique pour les études, le travail et la communication professionnelle. Formations en ligne et cours en présentiel à Toamasina. Nouvelles cohortes dès début février 2027, puis au début de chaque mois.",
-  en: "Practical English for study, work, and professional communication. Online learning and in-person classes in Toamasina. New cohorts begin in early February 2027, then in the first days of each month.",
-  mg: "Anglisy azo ampiasaina amin’ny fianarana, asa ary fifandraisana matihanina. Fiofanana an-tserasera sy fampianarana mivantana eto Toamasina. Hanomboka amin’ny fiandohan’ny Febroary 2027 ny cohorte vaovao, ary hitohy amin’ny fiandohan’ny volana tsirairay aorian’izany."
+  fr: "Anglais pratique pour les études, le travail et la communication professionnelle. Cours en ligne et en présentiel à Toamasina ; nouvelles cohortes dès début février 2027, puis au début de chaque mois.",
+  en: "Practical English for study, work, and professional communication. Online learning and in-person classes in Toamasina; new cohorts from early February 2027, then at the beginning of each month.",
+  mg: "Anglisy azo ampiasaina amin’ny fianarana, asa ary fifandraisana matihanina. Misy fampianarana en ligne sy mivantana eto Toamasina ; manomboka amin’ny fiandohan’ny Febroary 2027 ny cohorte vaovao, ary amin’ny fiandohan’ny volana manaraka avy eo."
 };
 
 const footerLabels = {
@@ -77,9 +80,9 @@ const footerLabels = {
 };
 
 const navLabels = {
-  fr: { index: "Accueil", programs: "Programmes", pricing: "Tarifs", about: "À propos", mission: "Mission", impact: "Impact", partners: "Organisations", volunteer: "Bénévolat", registration: "Inscription", contact: "Contact" },
-  en: { index: "Home", programs: "Programs", pricing: "Pricing", about: "About Us", mission: "Mission", impact: "Impact", partners: "Organizations", volunteer: "Volunteer", registration: "Registration", contact: "Contact" },
-  mg: { index: "Fandraisana", programs: "Programa", pricing: "Saram-piofanana", about: "Momba anay", mission: "Iraka", impact: "Fiantraikany", partners: "Organisation", volunteer: "Asa an-tsitrapo", registration: "Fisoratana", contact: "Fifandraisana" }
+  fr: { index: "Accueil", programs: "Programmes", pricing: "Tarifs", about: "À propos", mission: "Mission", impact: "Impact", partners: "Organisations", volunteer: "Bénévolat", registration: "Inscription", secondChance: "Seconde chance", contact: "Contact" },
+  en: { index: "Home", programs: "Programs", pricing: "Pricing", about: "About Us", mission: "Mission", impact: "Impact", partners: "Organizations", volunteer: "Volunteer", registration: "Registration", secondChance: "Second Chance", contact: "Contact" },
+  mg: { index: "Fandraisana", programs: "Programa", pricing: "Saram-piofanana", about: "Momba anay", mission: "Iraka", impact: "Fiantraikany", partners: "Organisation", volunteer: "Asa an-tsitrapo", registration: "Fisoratana", secondChance: "Fahafahana faharoa", contact: "Fifandraisana" }
 };
 
 function escapeAttribute(value) {
@@ -144,7 +147,7 @@ function updateLanguageLinks(content, language, page) {
 
 function standardizePrimaryNavigation(content, language, page) {
   const labels = navLabels[language];
-  const pages = ["index", "about", "programs", "pricing", "mission", "impact", "partners", "volunteer", "registration", "contact"];
+  const pages = ["index", "about", "programs", "pricing", "mission", "impact", "partners", "volunteer", "registration", "secondChance", "contact"];
   const links = pages.map((target) => {
     const active = page === target ? ' class="active" aria-current="page"' : "";
     return `<a${active} href="${equivalents[target][language]}">${labels[target]}</a>`;
@@ -182,6 +185,67 @@ function updateFooter(content, language) {
     const contactFile = files.contact[language];
     const links = `\n    <nav class="footer-links" aria-label="${labels.contact}">\n      <a href="${files.privacy[language]}">${labels.privacy}</a>\n      <a href="${files.terms[language]}">${labels.terms}</a>\n      <a href="${contactFile}">${labels.contact}</a>\n      <a href="${facebook}" target="_blank" rel="noopener noreferrer">${labels.facebook}</a>\n    </nav>\n`;
     content = content.replace("</footer>", `${links}</footer>`);
+  }
+  return content;
+}
+
+
+function updatePublicClassInformation(content, language, page) {
+  if (page === "mission") {
+    const copy = {
+      en: `<section class="section-white"><div class="section-title"><h2>Learning formats and cohort schedule</h2><p>Alliance Anglophone offers online learning opportunities and in-person classes in Toamasina. New cohorts start in early February 2027, then at the beginning of each month. Registration requests are open year-round; each place, timetable, amount and applicable terms are confirmed in writing.</p></div><div class="two-col"><div class="impact-box"><h3>Online learning</h3><p>Learn through scheduled online sessions and guided practice, with programme details confirmed before enrolment.</p><a class="btn btn-primary" href="programs.html">Explore programs</a></div><div class="impact-box"><h3>In-person classes in Toamasina</h3><p>Attend face-to-face training in Toamasina. Programme availability, venue details and timetable are confirmed directly with each applicant before enrolment.</p><a class="btn btn-secondary" href="registration.html">Request a place</a></div></div></section>`,
+      fr: `<section class="section-white"><div class="section-title"><h2>Formats d’apprentissage et calendrier des cohortes</h2><p>Alliance Anglophone propose des possibilités d’apprentissage en ligne et des cours en présentiel à Toamasina. Les nouvelles cohortes commencent début février 2027, puis au début de chaque mois. Les demandes d’inscription sont ouvertes toute l’année ; chaque place, horaire, montant et condition applicable est confirmé par écrit.</p></div><div class="two-col"><div class="impact-box"><h3>Apprentissage en ligne</h3><p>Apprenez grâce à des séances en ligne organisées et à des activités de pratique guidée. Les détails du programme sont confirmés avant l’inscription.</p><a class="btn btn-primary" href="programmes.html">Voir les programmes</a></div><div class="impact-box"><h3>Cours en présentiel à Toamasina</h3><p>Suivez une formation en face à face à Toamasina. La disponibilité du programme, les informations relatives au lieu et les horaires sont confirmés directement avec chaque candidat avant l’inscription.</p><a class="btn btn-secondary" href="inscription.html">Demander une place</a></div></div></section>`,
+      mg: `<section class="section-white"><div class="section-title"><h2>Fomba fianarana sy fandaharam-potoanan’ny cohorte</h2><p>Manolotra fampianarana en ligne sy fampianarana mivantana eto Toamasina ny Alliance Anglophone. Hanomboka amin’ny fiandohan’ny Febroary 2027 ny cohorte vaovao, ary amin’ny fiandohan’ny volana manaraka avy eo. Misokatra mandritra ny taona ny fangatahana fisoratana ; hamafisina an-tsoratra ny toerana, ora, vola ary fepetra ampiharina.</p></div><div class="two-col"><div class="impact-box"><h3>Fampianarana en ligne</h3><p>Mianara amin’ny alalan’ny lesona en ligne voalahatra sy fanazaran-tena tari-dalana. Hamafisina alohan’ny fisoratana ny antsipirian’ny programa.</p><a class="btn btn-primary" href="programa.html">Hijery ny programa</a></div><div class="impact-box"><h3>Fampianarana mivantana eto Toamasina</h3><p>Afaka manaraka fiofanana mifanatrika eto Toamasina ianao. Hamafisina mivantana amin’ny mpangataka tsirairay alohan’ny fisoratana ny fisian’ny programa, ny antsipirian’ny toerana ary ny ora.</p><a class="btn btn-secondary" href="fisoratana.html">Hangataka toerana</a></div></div></section>`
+    }[language];
+    const heading = { en: "Current development status", fr: "Situation actuelle du projet", mg: "Toetry ny tetikasa amin’izao fotoana izao" }[language];
+    const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const pattern = new RegExp(`<section class="section-white">\\s*<div class="section-title">\\s*<h2>${escaped}<\\/h2>[\\s\\S]*?<\\/section>`, "i");
+    content = content.replace(pattern, copy);
+  }
+
+  if (page === "contact") {
+    const copy = {
+      en: `<section><div class="two-col"><div><h2>Direct contact</h2><p>WhatsApp: +261 34 920 1200<br>Email: contact@allianceanglophone.mg<br>Toamasina, Madagascar</p></div><aside class="trust-note"><strong>Learning formats and cohorts</strong><p>Online learning and in-person classes are available in Toamasina. New cohorts start in early February 2027, then at the beginning of each month. Registration is open year-round; programme details and venue information are confirmed directly before enrolment.</p></aside></div></section>`,
+      fr: `<section><div class="two-col"><div><h2>Contact direct</h2><p>WhatsApp : +261 34 920 1200<br>Email : contact@allianceanglophone.mg<br>Toamasina, Madagascar</p></div><aside class="trust-note"><strong>Formats de formation et cohortes</strong><p>Des cours en ligne et en présentiel sont proposés à Toamasina. Les nouvelles cohortes commencent début février 2027, puis au début de chaque mois. Les inscriptions sont ouvertes toute l’année ; les détails du programme et du lieu sont confirmés directement avant l’inscription.</p></aside></div></section>`,
+      mg: `<section><div class="two-col"><div><h2>Fifandraisana mivantana</h2><p>WhatsApp: +261 34 920 1200<br>Email: contact@allianceanglophone.mg<br>Toamasina, Madagasikara</p></div><aside class="trust-note"><strong>Fomba fianarana sy cohorte</strong><p>Misy fampianarana en ligne sy mivantana eto Toamasina. Hanomboka amin’ny fiandohan’ny Febroary 2027 ny cohorte vaovao, ary amin’ny fiandohan’ny volana manaraka avy eo. Misokatra mandritra ny taona ny fisoratana ; hamafisina mivantana alohan’ny fisoratana ny antsipirian’ny programa sy ny toerana.</p></aside></div></section>`
+    }[language];
+    const heading = { en: "Direct contact", fr: "Contact direct", mg: "Fifandraisana mivantana" }[language];
+    const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const pattern = new RegExp(`<section>\\s*<div class="two-col">\\s*<div><h2>${escaped}<\\/h2>[\\s\\S]*?<\\/section>`, "i");
+    content = content.replace(pattern, copy);
+  }
+
+  if (page === "mission") {
+    const labels = {
+      en: "Explore the Second Chance channel",
+      fr: "Découvrir le dispositif Seconde chance",
+      mg: "Hijery ny sehatra Fahafahana faharoa"
+    };
+    const headings = {
+      en: "Social Reintegration and Second-Chance Employability",
+      fr: "Réinsertion sociale et employabilité de seconde chance",
+      mg: "Réinsertion sociale sy fahafahana faharoa amin’ny asa"
+    };
+    const start = content.indexOf(`<h2>${headings[language]}</h2>`);
+    if (start >= 0) {
+      const end = content.indexOf("</section>", start);
+      if (end >= 0 && !content.slice(start, end).includes("second-chance.html")) {
+        const link = `<p><a class="btn btn-primary" href="${language === "fr" ? "seconde-chance.html" : language === "mg" ? "fahafahana-faharoa.html" : "second-chance.html"}">${labels[language]}</a></p>`;
+        content = content.slice(0, end) + link + content.slice(end);
+      }
+    }
+  }
+
+  if (page === "thank-you") {
+    const replacements = {
+      en: "New cohorts start in early February 2027, then at the beginning of each month. Online learning and in-person classes are available in Toamasina. You can continue exploring our programs or contact us directly if you need information.",
+      fr: "Les nouvelles cohortes commencent début février 2027, puis au début de chaque mois. Des cours en ligne et en présentiel sont proposés à Toamasina. Vous pouvez continuer à consulter nos programmes ou nous contacter directement pour toute information.",
+      mg: "Hanomboka amin’ny fiandohan’ny Febroary 2027 ny cohorte vaovao, ary amin’ny fiandohan’ny volana manaraka avy eo. Misy fampianarana en ligne sy mivantana eto Toamasina. Afaka manohy mijery ny programa ianao na mifandray mivantana aminay raha mila fanazavana."
+    }[language];
+    content = content.replace(/New online cohorts begin on the first Monday of every month\.[\s\S]*?programs\s*or contact us directly if you need urgent information\./i, replacements);
+    content = content.replace(/Les nouvelles cohortes en ligne commencent le premier lundi de chaque mois\.[\s\S]*?programmes\s*ou nous contacter directement si vous avez besoin d’une information urgente\./i, replacements);
+    content = content.replace(/Manomboka amin’ny Alatsinainy voalohany amin’ny volana ny cohorte vaovao en ligne\.[\s\S]*?programa\s*na mifandray mivantana aminay raha mila fanazavana maika\./i, replacements);
+    content = content.replace(/Mbola eo am-panomanana ny cours en ligne\.[\s\S]*?programa ianao\s*na mifandray aminay mivantana raha mila fanazavana maika\./i, replacements);
   }
   return content;
 }
@@ -253,24 +317,25 @@ for (const file of htmlFiles) {
     .replaceAll("Toetry ny fiofanana :</strong> misokatra ny fisoratana ary manomboka ny 7 Septambra 2026 ny cours en ligne.", "Toetry ny fiofanana :</strong> atao amin’ny cohorte voalahatra ny cours en ligne.");
 
   content = content
-    .replaceAll("Alliance Anglophone is currently preparing its online learning offer.", "Alliance Anglophone offers online learning opportunities and in-person classes in Toamasina. New cohorts begin in the first days of each month, starting in February 2027.")
-    .replaceAll("Alliance Anglophone is currently preparing its online English programs.", "Alliance Anglophone offers online learning opportunities and in-person classes in Toamasina. New cohorts begin in the first days of each month, starting in February 2027.")
-    .replaceAll("Online courses are organised by scheduled cohort.", "Online learning and in-person classes are available in Toamasina. New cohorts begin in the first days of each month, starting in February 2027.")
-    .replaceAll("Online classes:</strong> organised by scheduled cohort", "Online and in-person classes in Toamasina:</strong> new cohorts begin in the first days of each month, starting in February 2027")
-    .replaceAll("Alliance Anglophone organise ses formations en ligne par cohortes planifiées.", "Alliance Anglophone propose des formations en ligne et des cours en présentiel à Toamasina. De nouvelles cohortes démarrent dans les premiers jours de chaque mois, à partir de février 2027.")
-    .replaceAll("Alliance Anglophone organise ses cours d’anglais en ligne par cohortes planifiées.", "Alliance Anglophone propose des formations en ligne et des cours en présentiel à Toamasina. De nouvelles cohortes démarrent dans les premiers jours de chaque mois, à partir de février 2027.")
-    .replaceAll("Les cours en ligne sont organisés par cohortes planifiées.", "Les formations en ligne et les cours en présentiel sont proposés à Toamasina. De nouvelles cohortes démarrent dans les premiers jours de chaque mois, à partir de février 2027.")
-    .replaceAll("Cours en ligne :</strong> bientôt disponibles", "Formations en ligne et cours en présentiel à Toamasina :</strong> nouvelles cohortes dès début février 2027, puis au début de chaque mois")
-    .replaceAll("Alliance Anglophone dia manomana ny fiofanana en ligne amin’izao fotoana izao.", "Ny Alliance Anglophone dia manolotra fiofanana an-tserasera sy fampianarana mivantana eto Toamasina. Hanomboka amin’ny fiandohan’ny volana tsirairay ny cohorte vaovao, manomboka amin’ny Febroary 2027.")
-    .replaceAll("Alliance Anglophone dia manomana ny programa teny anglisy an-tserasera.", "Ny Alliance Anglophone dia manolotra fiofanana an-tserasera sy fampianarana mivantana eto Toamasina. Hanomboka amin’ny fiandohan’ny volana tsirairay ny cohorte vaovao, manomboka amin’ny Febroary 2027.")
-    .replaceAll("Cohorte voalahatra no anaovana ny cours en ligne.", "Misy fiofanana an-tserasera sy fampianarana mivantana eto Toamasina. Hanomboka amin’ny fiandohan’ny volana tsirairay ny cohorte vaovao, manomboka amin’ny Febroary 2027.")
-    .replaceAll("Cours en ligne :</strong> atao amin’ny cohorte voalahatra", "Fiofanana an-tserasera sy fampianarana mivantana eto Toamasina :</strong> cohorte vaovao manomboka amin’ny fiandohan’ny Febroary 2027, ary amin’ny fiandohan’ny volana tsirairay aorian’izany");
+    .replaceAll("Alliance Anglophone is currently preparing its online learning offer.", "Alliance Anglophone offers online learning and in-person classes in Toamasina, with new cohorts from early February 2027 and at the beginning of each month thereafter.")
+    .replaceAll("Alliance Anglophone is currently preparing its online English programs.", "Alliance Anglophone offers online learning and in-person classes in Toamasina, with new cohorts from early February 2027 and at the beginning of each month thereafter.")
+    .replaceAll("Online courses are organised by scheduled cohort.", "New cohorts start in early February 2027, then at the beginning of each month; online learning and in-person classes are available in Toamasina.")
+    .replaceAll("Online classes:</strong> organised by scheduled cohort", "Classes:</strong> online learning and in-person classes in Toamasina; new cohorts from early February 2027, then at the beginning of each month")
+    .replaceAll("Alliance Anglophone organise ses formations en ligne par cohortes planifiées.", "Alliance Anglophone propose des cours en ligne et en présentiel à Toamasina. Les nouvelles cohortes commencent début février 2027, puis au début de chaque mois.")
+    .replaceAll("Alliance Anglophone organise ses cours d’anglais en ligne par cohortes planifiées.", "Alliance Anglophone propose des cours en ligne et en présentiel à Toamasina. Les nouvelles cohortes commencent début février 2027, puis au début de chaque mois.")
+    .replaceAll("Les cours en ligne sont organisés par cohortes planifiées.", "Les cours en ligne et en présentiel sont proposés à Toamasina. Les nouvelles cohortes commencent début février 2027, puis au début de chaque mois.")
+    .replaceAll("Cours en ligne :</strong> bientôt disponibles", "Cours :</strong> en ligne et en présentiel à Toamasina ; nouvelles cohortes dès début février 2027, puis au début de chaque mois")
+    .replaceAll("Alliance Anglophone dia manomana ny fiofanana en ligne amin’izao fotoana izao.", "Manolotra fampianarana en ligne sy mivantana eto Toamasina ny Alliance Anglophone. Hanomboka amin’ny fiandohan’ny Febroary 2027 ny cohorte vaovao, ary amin’ny fiandohan’ny volana manaraka avy eo.")
+    .replaceAll("Alliance Anglophone dia manomana ny programa teny anglisy an-tserasera.", "Manolotra fampianarana anglisy en ligne sy mivantana eto Toamasina ny Alliance Anglophone. Hanomboka amin’ny fiandohan’ny Febroary 2027 ny cohorte vaovao, ary amin’ny fiandohan’ny volana manaraka avy eo.")
+    .replaceAll("Cohorte voalahatra no anaovana ny cours en ligne.", "Misy fampianarana en ligne sy mivantana eto Toamasina. Hanomboka amin’ny fiandohan’ny Febroary 2027 ny cohorte vaovao, ary amin’ny fiandohan’ny volana manaraka avy eo.")
+    .replaceAll("Cours en ligne :</strong> atao amin’ny cohorte voalahatra", "Fampianarana :</strong> en ligne sy mivantana eto Toamasina ; cohorte vaovao manomboka amin’ny fiandohan’ny Febroary 2027, ary amin’ny fiandohan’ny volana manaraka avy eo");
 
   content = content.replace(/<img src="\.\.\/assets\/logo-v2\.webp" alt="([^"]*)">/g, '<img src="../assets/logo-v2.webp" alt="$1" width="56" height="56" decoding="async">');
   content = content.replace(/<a([^>]*target="_blank"(?![^>]*\brel=)[^>]*)>/g, '<a$1 rel="noopener noreferrer">');
   content = updateLanguageLinks(content, language, page);
   content = standardizePrimaryNavigation(content, language, page);
   content = updateFooter(content, language);
+  content = updatePublicClassInformation(content, language, page);
   content = addTransparencySection(content, language, page);
   content = addHeadAssets(content, page);
   content = addCanonicalAndAlternates(content, file, page);
