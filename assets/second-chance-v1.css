@@ -71,3 +71,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Improve contrast of the four process-step headings on all language versions. */
+.second-chance-page .second-chance-steps .pathway-step h3 {
+  color: #12345a;
+  font-weight: 700;
+  opacity: 1;
+}
