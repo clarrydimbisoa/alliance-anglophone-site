@@ -103,6 +103,24 @@ const teamMembers = [
     "quote": "Raha irery dia afaka mandeha haingana; raha miaraka kosa dia afaka mandeha lavidavitra kokoa."
   }
 },
+{
+  "name": "Odon Kostka TIHELLE",
+  "portrait": "../assets/odon-kostka-tihelle-portrait-v1.webp",
+  "width": 330,
+  "height": 330,
+  "en": {
+    "role": "Tourism & English Training Manager",
+    "bio": "Odon Kostka TIHELLE has professional experience in tourism and multicultural working environments. From 2013 to 2020, he worked as a tourist guide with Aventour Madagascar, accompanying international visitors, including Costa cruise ship passengers, and providing historical, cultural and environmental information. His background also includes operating room support and surgical instrument sterilization with Mercy Ships. At Alliance Anglophone, he will coordinate tourism and English training, combining practical tourism skills with English for tourist guiding, visitor assistance and intercultural communication. He speaks Malagasy, English, French and German."
+  },
+  "fr": {
+    "role": "Responsable des formations en tourisme et en anglais",
+    "bio": "Odon Kostka TIHELLE possède une expérience professionnelle dans le tourisme et les environnements de travail multiculturels. De 2013 à 2020, il a exercé comme guide touristique auprès d’Aventour Madagascar, accompagnant des visiteurs internationaux, notamment des passagers des navires de croisière Costa, et leur présentant des informations historiques, culturelles et environnementales. Son parcours comprend également des activités d’assistance au bloc opératoire et de stérilisation des instruments chirurgicaux auprès de Mercy Ships. Au sein d’Alliance Anglophone, il coordonnera les formations en tourisme et en anglais, en associant les compétences pratiques du tourisme à l’anglais appliqué au guidage touristique, à l’accueil des visiteurs et à la communication interculturelle. Il parle malagasy, anglais, français et allemand."
+  },
+  "mg": {
+    "role": "Mpiandraikitra ny fiofanana momba ny fizahantany sy ny teny anglisy",
+    "bio": "Odon Kostka TIHELLE dia manana traikefa matihanina eo amin’ny sehatry ny fizahantany sy amin’ny fiaraha-miasa amin’ny olona samy hafa kolontsaina. Nanomboka tamin’ny taona 2013 ka hatramin’ny 2020, dia niasa ho mpitari-dalana ny mpizaha tany tao amin’ny Aventour Madagascar izy, niaraka tamin’ireo mpizaha tany vahiny, anisan’izany ireo mpandeha tamin’ny sambo fitsangantsanganana Costa, ary nampahafantatra azy ireo ny tantara, ny kolontsaina ary ny tontolo voajanahary. Manana traikefa amin’ny asa fanohanana ao amin’ny efitrano fandidiana sy ny fanadiovana ary fanamombana ny fitaovana fandidiana ao amin’ny Mercy Ships ihany koa izy. Ao amin’ny Alliance Anglophone, dia hiandraikitra ny fiofanana momba ny fizahantany sy ny teny anglisy izy, ka hampifandray ny fahaiza-manao eo amin’ny sehatry ny fizahantany amin’ny fampiasana ny teny anglisy amin’ny fitarihana mpizaha tany, ny fandraisana mpitsidika ary ny fifandraisana eo amin’ny olona samy hafa kolontsaina. Mahay teny malagasy, anglisy, frantsay ary alemà izy."
+  }
+},
   {
     name: "DIMBISOA Wendy Galvin",
     portrait: "../assets/dimbisoa-wendy-galvin-portrait-v1.webp",
