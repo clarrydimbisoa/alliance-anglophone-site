@@ -229,7 +229,7 @@ function updatePublicClassInformation(content, language, page) {
     const start = content.indexOf(`<h2>${headings[language]}</h2>`);
     if (start >= 0) {
       const end = content.indexOf("</section>", start);
-      if (end >= 0 && !content.slice(start, end).includes("second-chance.html")) {
+      if (end >= 0 && !content.slice(start, end).includes(language === "fr" ? "seconde-chance.html" : language === "mg" ? "fahafahana-faharoa.html" : "second-chance.html")) {
         const link = `<p><a class="btn btn-primary" href="${language === "fr" ? "seconde-chance.html" : language === "mg" ? "fahafahana-faharoa.html" : "second-chance.html"}">${labels[language]}</a></p>`;
         content = content.slice(0, end) + link + content.slice(end);
       }

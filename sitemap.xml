@@ -1,16 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://allianceanglophone.mg/</loc>
-    <lastmod>2026-09-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/index.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/index.html"/>
-    <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/index.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://allianceanglophone.mg/fr/index.html"/>
-  </url>
-  <url>
     <loc>https://allianceanglophone.mg/fr/index.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/index.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/index.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/index.html"/>
@@ -18,7 +10,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/en/index.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/index.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/index.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/index.html"/>
@@ -26,7 +18,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/mg/index.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/index.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/index.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/index.html"/>
@@ -34,7 +26,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/fr/programmes.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/programmes.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/programs.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/programa.html"/>
@@ -42,7 +34,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/en/programs.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/programmes.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/programs.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/programa.html"/>
@@ -50,7 +42,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/mg/programa.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/programmes.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/programs.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/programa.html"/>
@@ -58,7 +50,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/fr/tarifs.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/tarifs.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/saram-piofanana.html"/>
@@ -66,7 +58,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/en/pricing.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/tarifs.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/saram-piofanana.html"/>
@@ -74,7 +66,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/mg/saram-piofanana.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/tarifs.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/saram-piofanana.html"/>
@@ -82,7 +74,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/fr/a-propos.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/a-propos.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/momba-anay.html"/>
@@ -90,7 +82,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/en/about.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/a-propos.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/momba-anay.html"/>
@@ -98,7 +90,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/mg/momba-anay.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/a-propos.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/momba-anay.html"/>
@@ -106,7 +98,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/fr/mission.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/mission.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/mission.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/iraka.html"/>
@@ -114,7 +106,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/en/mission.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/mission.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/mission.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/iraka.html"/>
@@ -122,7 +114,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/mg/iraka.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/mission.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/mission.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/iraka.html"/>
@@ -130,7 +122,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/fr/impact.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/impact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/impact.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fiantraikany.html"/>
@@ -138,7 +130,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/en/impact.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/impact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/impact.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fiantraikany.html"/>
@@ -146,7 +138,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/mg/fiantraikany.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/impact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/impact.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fiantraikany.html"/>
@@ -154,7 +146,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/fr/partenaires.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/partenaires.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/partners.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/mpiara-miombon-antoka.html"/>
@@ -162,7 +154,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/en/partners.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/partenaires.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/partners.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/mpiara-miombon-antoka.html"/>
@@ -170,7 +162,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/mg/mpiara-miombon-antoka.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/partenaires.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/partners.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/mpiara-miombon-antoka.html"/>
@@ -178,7 +170,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/fr/benevolat.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/benevolat.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/volunteer.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/asa-an-tsitrapo.html"/>
@@ -186,7 +178,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/en/volunteer.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/benevolat.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/volunteer.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/asa-an-tsitrapo.html"/>
@@ -194,7 +186,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/mg/asa-an-tsitrapo.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/benevolat.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/volunteer.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/asa-an-tsitrapo.html"/>
@@ -202,7 +194,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/fr/inscription.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/inscription.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/registration.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fisoratana.html"/>
@@ -210,7 +202,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/en/registration.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/inscription.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/registration.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fisoratana.html"/>
@@ -218,7 +210,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/mg/fisoratana.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/inscription.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/registration.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fisoratana.html"/>
@@ -226,7 +218,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/fr/contact.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/contact.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fifandraisana.html"/>
@@ -234,7 +226,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/en/contact.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/contact.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fifandraisana.html"/>
@@ -242,7 +234,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/mg/fifandraisana.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/contact.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fifandraisana.html"/>
@@ -250,7 +242,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/fr/seconde-chance.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/seconde-chance.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/second-chance.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fahafahana-faharoa.html"/>
@@ -258,7 +250,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/en/second-chance.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/seconde-chance.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/second-chance.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fahafahana-faharoa.html"/>
@@ -266,7 +258,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/mg/fahafahana-faharoa.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/seconde-chance.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/second-chance.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fahafahana-faharoa.html"/>
@@ -274,7 +266,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/fr/confidentialite.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/confidentialite.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/tsiambaratelo.html"/>
@@ -282,7 +274,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/en/privacy.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/confidentialite.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/tsiambaratelo.html"/>
@@ -290,7 +282,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/mg/tsiambaratelo.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/confidentialite.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/tsiambaratelo.html"/>
@@ -298,7 +290,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/fr/conditions.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/conditions.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/terms.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fepetra.html"/>
@@ -306,7 +298,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/en/terms.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/conditions.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/terms.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fepetra.html"/>
@@ -314,7 +306,7 @@
   </url>
   <url>
     <loc>https://allianceanglophone.mg/mg/fepetra.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://allianceanglophone.mg/fr/conditions.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://allianceanglophone.mg/en/terms.html"/>
     <xhtml:link rel="alternate" hreflang="mg" href="https://allianceanglophone.mg/mg/fepetra.html"/>
