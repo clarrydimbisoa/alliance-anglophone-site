@@ -116,10 +116,10 @@ for (const file of ["fr/index.html", "en/index.html", "mg/index.html"]) {
   assert((html.match(/class="faq-item/g) || []).length === 4, `${file}: expected four concise FAQ items`);
   assert(/year-round|toute l’année|mandritra ny taona/i.test(html), `${file}: evergreen registration wording is not visible`);
   const approvedPositioning = file.startsWith("fr/")
-    ? "L’anglais pour le travail, les opportunités et la progression professionnelle."
+    ? "Apprendre l’anglais pour le travail et les opportunités professionnelles"
     : file.startsWith("en/")
-      ? "English for work, opportunity, and career growth."
-      : "Anglisy ho an’ny asa, fahafahana ary fandrosoana matihanina.";
+      ? "Learn English for work, opportunity, and career growth."
+      : "Mianara teny anglisy ho an’ny asa sy ny fandrosoana matihanina";
   assert(html.includes(approvedPositioning), `${file}: approved homepage positioning is missing`);
 }
 
@@ -172,7 +172,7 @@ for (const file of ["fr/merci.html", "en/thank-you.html", "mg/misaotra.html"]) {
 }
 
 const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
-assert((sitemap.match(/<url>/g) || []).length === 40, "sitemap.xml: expected 40 URLs");
+assert((sitemap.match(/<url>/g) || []).length === 39, "sitemap.xml: expected 39 canonical URLs");
 assert(!/<priority>|<changefreq>|2026-06-05/.test(sitemap), "sitemap.xml: stale or ignored metadata remains");
 assert(existsSync(join(root, "404.html")), "Missing multilingual 404 page");
 
