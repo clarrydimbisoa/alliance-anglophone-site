@@ -30,6 +30,7 @@ for (const path of primary) {
   assert(!/>\s*\/>/.test(html), `${file}: stray self-closing fragment appears as visible text`);
   assert(/<link\s+rel="canonical"\s+href="https:\/\/allianceanglophone\.mg\//i.test(html), `${file}: missing canonical URL`);
   assert(!/<style>/i.test(html), `${file}: inline style block should be consolidated`);
+  assert(html.includes("assets/style-v2.css?v=20261222-1") && html.includes("assets/site-v2.js?v=20261222-1"), file + ": missing shared asset cache version");
   assert(html.includes("site-v2.js"), `${file}: missing shared navigation/accessibility script`);
   assert(html.includes("favicon-32.png"), `${file}: missing favicon`);
   assert(html.includes('property="og:image"'), `${file}: missing Open Graph image`);

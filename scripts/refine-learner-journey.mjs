@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 const root = new URL("../", import.meta.url);
 const config = {
   "en": {
@@ -60,3 +60,14 @@ for (const c of Object.values(config)) {
   }
 }
 console.log("Applied multilingual homepage and enquiry refinements.");
+
+// Version shared assets so one-year cached files cannot mask changes.
+const version = "20261222-1";
+function versionAssets(s){return s.replace(/(assets\/(?:style-v2\.css|site-v2\.js))(?=["'])/g,`$1?v=${version}`)}
+for (const language of ["en", "fr", "mg"]) {
+  const directory = new URL(language + "/", root);
+  for (const file of readdirSync(directory).filter(name => name.endsWith(".html"))) {
+    const url = new URL(file, directory);
+    writeFileSync(url, versionAssets(readFileSync(url, "utf8")));
+  }
+}
