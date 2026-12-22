@@ -183,6 +183,47 @@ document.addEventListener("DOMContentLoaded", function () {
 
   header.insertBefore(button, nav);
 
+  // Surface the language selector and key links without opening the full menu.
+  const languageMenu = nav.querySelector(".language-switcher");
+  if (languageMenu) {
+    const tools = document.createElement("div");
+    tools.className = "aa-header-tools";
+    const quickLinks = document.createElement("div");
+    quickLinks.className = "aa-header-shortcuts";
+    const keyPages = {
+      en: ["programs.html", "pricing.html", "registration.html"],
+      fr: ["programmes.html", "tarifs.html", "inscription.html"],
+      mg: ["programa.html", "saram-piofanana.html", "fisoratana.html"]
+    };
+    for (const href of keyPages[language] || keyPages.fr) {
+      const existing = Array.from(nav.querySelectorAll("a")).find(link => link.getAttribute("href") === href);
+      if (existing) quickLinks.appendChild(existing.cloneNode(true));
+    }
+    const languages = document.createElement("div");
+    languages.className = "aa-header-languages";
+    languages.setAttribute("aria-label", languageMenu.getAttribute("aria-label") || "Languages");
+    for (const code of ["en", "fr", "mg"]) {
+      if (code === language) {
+        const current = document.createElement("span");
+        current.lang = code;
+        current.setAttribute("aria-current", "true");
+        current.textContent = code.toUpperCase();
+        languages.appendChild(current);
+      } else {
+        const existing = languageMenu.querySelector('a[hreflang="' + code + '"]');
+        if (existing) {
+          const link = existing.cloneNode(true);
+          link.textContent = code.toUpperCase();
+          languages.appendChild(link);
+        }
+      }
+    }
+    tools.append(quickLinks, languages);
+    header.insertBefore(tools, button);
+    header.classList.add("aa-nav-enhanced");
+  }
+
+
   function setMenu(open, restoreFocus) {
     header.classList.toggle("nav-open", open);
     document.body.classList.toggle("mobile-menu-open", open);

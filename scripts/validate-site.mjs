@@ -219,6 +219,16 @@ assert(/^Allow:\s*\/$/m.test(robots), "robots.txt: public crawling should be all
 assert(/^Sitemap:\s*https:\/\/allianceanglophone\.mg\/sitemap\.xml$/m.test(robots), "robots.txt: missing canonical sitemap URL");
 assert(existsSync(join(root, "_headers")), "Missing production cache and security headers");
 
+// Ensure the improved discovery path survives future rebuilds.
+for (const [home, registration] of [["en/index.html","en/registration.html"],["fr/index.html","fr/inscription.html"],["mg/index.html","mg/fisoratana.html"]]) {
+  const homeHtml = readFileSync(join(root, home), "utf8");
+  const registrationHtml = readFileSync(join(root, registration), "utf8");
+  assert((homeHtml.match(/class="aa-home-fees"/g) || []).length === 1, home + ": expected one prominent pricing link");
+  assert((homeHtml.match(/class="aa-founder-card"/g) || []).length === 1, home + ": expected one founder card");
+  assert(registrationHtml.includes('href="mailto:contact@allianceanglophone.mg"'), registration + ": missing email enquiry option");
+}
+assert(sharedScript.includes("aa-header-languages") && sharedScript.includes("aa-header-shortcuts"), "Missing visible language and desktop shortcuts");
+
 if (errors.length) {
   console.error(`Validation failed with ${errors.length} issue(s):`);
   for (const error of errors) console.error(`- ${error}`);
