@@ -38,3 +38,9 @@
  .about-page .aa-facts > div { padding:12px; }
  .about-page .page-hero h1 { font-size:clamp(1.85rem,6vw,2.5rem); }
 }
+
+/* Consistent head-and-shoulders framing preserves original facial features. */
+.about-page .founder-profile + .founder-profile { margin-top:24px; }
+.about-page .founder-portrait { aspect-ratio:1/1; object-fit:cover; object-position:50% 27%; }
+.about-page .aa-will-profile .founder-portrait { object-position:50% 19%; }
+.about-page .aa-team-card img[src*="bien-aime"] { object-position:center 20%; }

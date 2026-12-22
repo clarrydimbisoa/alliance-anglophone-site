@@ -202,18 +202,21 @@ document.addEventListener("DOMContentLoaded", function () {
     const languages = document.createElement("div");
     languages.className = "aa-header-languages";
     languages.setAttribute("aria-label", languageMenu.getAttribute("aria-label") || "Languages");
+    function usFlag() { const img = document.createElement("img"); img.src = "../assets/flag-us-v2.svg"; img.alt = ""; img.width = 20; img.height = 13; img.className = "aa-us-flag"; return img; }
     for (const code of ["en", "fr", "mg"]) {
       if (code === language) {
         const current = document.createElement("span");
         current.lang = code;
         current.setAttribute("aria-current", "true");
         current.textContent = code.toUpperCase();
+        if (code === "en") current.prepend(usFlag());
         languages.appendChild(current);
       } else {
         const existing = languageMenu.querySelector('a[hreflang="' + code + '"]');
         if (existing) {
           const link = existing.cloneNode(true);
           link.textContent = code.toUpperCase();
+          if (code === "en") link.prepend(usFlag());
           languages.appendChild(link);
         }
       }

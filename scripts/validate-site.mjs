@@ -30,7 +30,7 @@ for (const path of primary) {
   assert(!/>\s*\/>/.test(html), `${file}: stray self-closing fragment appears as visible text`);
   assert(/<link\s+rel="canonical"\s+href="https:\/\/allianceanglophone\.mg\//i.test(html), `${file}: missing canonical URL`);
   assert(!/<style>/i.test(html), `${file}: inline style block should be consolidated`);
-  assert(html.includes("assets/style-v2.css?v=20261222-1") && html.includes("assets/site-v2.js?v=20261222-1"), file + ": missing shared asset cache version");
+  assert(html.includes("assets/style-v2.css?v=20261222-2") && html.includes("assets/site-v2.js?v=20261222-2"), file + ": missing shared asset cache version");
   assert(html.includes("site-v2.js"), `${file}: missing shared navigation/accessibility script`);
   assert(html.includes("favicon-32.png"), `${file}: missing favicon`);
   assert(html.includes('property="og:image"'), `${file}: missing Open Graph image`);
@@ -230,6 +230,14 @@ for (const [home, registration] of [["en/index.html","en/registration.html"],["f
 }
 assert(sharedScript.includes("aa-header-languages") && sharedScript.includes("aa-header-shortcuts"), "Missing visible language and desktop shortcuts");
 
+// Verify co-founder order, profile photos, and American English identity.
+for (const [about, home] of [["en/about.html","en/index.html"],["fr/a-propos.html","fr/index.html"],["mg/momba-anay.html","mg/index.html"]]) {
+ const html=readFileSync(join(root,about),"utf8"), landing=readFileSync(join(root,home),"utf8");
+ assert(html.indexOf("Will McHenry")>=0 && html.indexOf("Will McHenry")<html.indexOf("RANOELISON Dimbisoa Clarry"),about+": co-founders missing or misordered");
+ assert(html.includes("bien-aime-fanomezantsoa-portrait-v1.webp") && html.includes("Florent Bien-Aimé"),about+": missing Bien-Aimé profile");
+ assert(html.includes("will-mchenry-portrait-v1.webp"),about+": missing Will portrait");
+ assert(landing.includes('class="aa-us-flag"') && landing.includes("will-mchenry-portrait-v1.webp"),home+": missing American English or founder visibility");
+}
 if (errors.length) {
   console.error(`Validation failed with ${errors.length} issue(s):`);
   for (const error of errors) console.error(`- ${error}`);

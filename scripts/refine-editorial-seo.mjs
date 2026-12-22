@@ -50,7 +50,7 @@ for(const [p,title,desc,h1,lead] of pages){
  write(p,s);
 }
 // Apply American spellings only to text, not identifiers, URLs, or attributes.
-const spell={programme:'program',programmes:'programs',organisation:'organization',organisations:'organizations',centre:'center',centres:'centers',enrolment:'enrollment',enrol:'enroll',enrols:'enrolls',enrolled:'enrolled',recognised:'recognized',recognise:'recognize',colour:'color',colours:'colors',behaviour:'behavior',labour:'labor',traveller:'traveler',cancelled:'canceled',cancelling:'canceling',practise:'practice',specialised:'specialized',specialisation:'specialization',prioritise:'prioritize',personalised:'personalized'};
+const spell={programme:'program',programmes:'programs',organisation:'organization',organisations:'organizations',centre:'center',centres:'centers',enrolment:'enrollment',enrol:'enroll',enrols:'enrolls',enrolled:'enrolled',recognised:'recognized',recognise:'recognize',colour:'color',colours:'colors',behaviour:'behavior',labour:'labor',traveller:'traveler',cancelled:'canceled',cancelling:'canceling',practise:'practice',specialised:'specialized',specialisation:'specialization',prioritise:'prioritize',personalised:'personalized',authorised:'authorized',anaesthesia:'anesthesia',anaesthesiologists:'anesthesiologists',counselling:'counseling',optimise:'optimize',standardise:'standardize'};
 const american=t=>t.replace(new RegExp('\\b('+Object.keys(spell).join('|')+')\\b','gi'),m=>{const v=spell[m.toLowerCase()];return m[0]===m[0].toUpperCase()?v[0].toUpperCase()+v.slice(1):v;});
 for(const file of readdirSync(new URL('en/',root)).filter(f=>f.endsWith('.html'))){
  const p='en/'+file; let s=read(p);
