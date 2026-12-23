@@ -44,3 +44,18 @@
 .about-page .founder-portrait { aspect-ratio:1/1; object-fit:cover; object-position:50% 27%; }
 .about-page .aa-will-profile .founder-portrait { object-position:50% 19%; }
 .about-page .aa-team-card img[src*="bien-aime"] { object-position:center 20%; }
+
+
+/* About pages contain very tall multilingual biographies. Make their content
+   visible independently of IntersectionObserver or an older cached site script. */
+html.motion-ready body.about-page main .reveal-item {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.about-page .aa-team-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: start; }
+.about-page .aa-team-card, .about-page .aa-founder-side { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .about-page .aa-team-grid { grid-template-columns: minmax(0, 1fr); }
+  .about-page .aa-team-card img { height: auto; max-width: 100%; }
+}

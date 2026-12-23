@@ -78,7 +78,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+  // About Us has long localized profiles; never hide its content behind scroll animations.
+  if (!document.body.classList.contains("about-page") && !prefersReducedMotion && "IntersectionObserver" in window) {
     document.documentElement.classList.add("motion-ready");
     const revealItems = document.querySelectorAll(
       "main > section:not(.hero):not(.page-hero), .program-card, .price-card, .quick-path-card, .faq-item, .transparency-section"
