@@ -30,7 +30,10 @@ for (const path of primary) {
   assert(!/>\s*\/>/.test(html), `${file}: stray self-closing fragment appears as visible text`);
   assert(/<link\s+rel="canonical"\s+href="https:\/\/allianceanglophone\.mg\//i.test(html), `${file}: missing canonical URL`);
   assert(!/<style>/i.test(html), `${file}: inline style block should be consolidated`);
-  assert(html.includes("assets/style-v2.css?v=20261222-2") && html.includes("assets/site-v2.js?v=20261222-2"), file + ": missing shared asset cache version");
+  const refresh = /(?:en\/(?:index|registration|contact)|fr\/(?:index|inscription|contact)|mg\/(?:index|fisoratana|fifandraisana))\.html$/.test(file);
+  const scriptVersion = refresh ? "20261230-1" : "20261222-2";
+  assert(html.includes("assets/style-v2.css?v=20261222-2") && html.includes("assets/site-v2.js?v=" + scriptVersion), file + ": missing shared asset cache version");
+  if (refresh) assert(html.includes("assets/enrollment-polish-v1.css?v=20261230"), file + ": missing enrollment appearance stylesheet");
   assert(html.includes("site-v2.js"), `${file}: missing shared navigation/accessibility script`);
   assert(html.includes("favicon-32.png"), `${file}: missing favicon`);
   assert(html.includes('property="og:image"'), `${file}: missing Open Graph image`);
@@ -97,6 +100,8 @@ for (const file of ["fr/inscription.html", "en/registration.html", "mg/fisoratan
   assert(/Next cohort.+early February 2027|Prochaine cohorte.+début février 2027|Cohorte manaraka.+fiandohan’ny Febroary 2027/i.test(html), `${file}: missing February 2027 next-cohort choice`);
   assert(/later monthly cohort|Cohorte d’un mois ultérieur|Cohorte amin’ny volana manaraka/i.test(html), `${file}: missing later monthly-cohort choice`);
   assert(/Flexible start|Date flexible|Daty malalaka/i.test(html), `${file}: missing flexible-start choice`);
+  assert((html.match(/https:\/\/wa\.me\/261349201200\?text=/g) || []).length >= 2, `${file}: registration must preserve prepared WhatsApp options`);
+  assert((html.match(/mailto:contact@allianceanglophone\.mg\?subject=[^"]+&amp;body=/g) || []).length >= 2 && html.includes('name="channel" value="email"'), `${file}: registration must offer both prepared email links and detailed email submission`);
   const pricingHref = file.startsWith("fr/") ? "tarifs.html" : file.startsWith("en/") ? "pricing.html" : "saram-piofanana.html";
   assert((html.match(new RegExp(`class="quick-path-price-link" href="${pricingHref}"`, "g")) || []).length === 2, `${file}: quick paths must link to the single pricing source`);
 }
@@ -112,7 +117,9 @@ for (const file of [
 
 for (const file of ["fr/index.html", "en/index.html", "mg/index.html"]) {
   const html = readFileSync(join(root, file), "utf8");
-  assert((html.match(/https:\/\/wa\.me\/261349201200\?text=/g) || []).length >= 2, `${file}: paid-course calls to action must use prepared WhatsApp messages`);
+  const regHref = file.startsWith("fr/") ? "inscription.html" : file.startsWith("en/") ? "registration.html" : "fisoratana.html";
+  assert((html.match(new RegExp(`data-event="registration_view" href="${regHref}"`, "g")) || []).length === 2, `${file}: both enrollment buttons must open the localized registration page`);
+  assert((html.match(/mailto:contact@allianceanglophone\.mg\?subject=[^"]+&amp;body=/g) || []).length >= 2, `${file}: homepage must include two prepared independent email options`);
   assert(!html.includes("trial-closed-status"), `${file}: closed-trial status should not be public`);
   assert((html.match(/class="faq-item/g) || []).length === 4, `${file}: expected four concise FAQ items`);
   assert(/year-round|toute l’année|mandritra ny taona/i.test(html), `${file}: evergreen registration wording is not visible`);

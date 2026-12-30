@@ -65,7 +65,14 @@ console.log("Applied multilingual homepage and enquiry refinements.");
 
 // Version shared assets so one-year cached files cannot mask changes.
 const version = "20261222-2";
-function versionAssets(s){return s.replace(/(assets\/(?:style-v2\.css|site-v2\.js|about-leadership-v1\.css))(?:\?v=\d{8}-\d+)?(?=["'])/g,`$1?v=${version}`)}
+function versionAssets(s){
+  const refreshed = s.includes("assets/enrollment-polish-v1.css");
+  return s.replace(/(assets\/(?:style-v2\.css|site-v2\.js|about-leadership-v1\.css|registration-v2\.js))(?:\?v=\d{8}(?:-\d+)?)?(?=["'])/g,(match, asset) => {
+    if (asset.endsWith("registration-v2.js") && !refreshed) return match;
+    const current = refreshed && /(?:site-v2|registration-v2)\.js$/.test(asset) ? "20261230-1" : version;
+    return asset + "?v=" + current;
+  });
+}
 for (const language of ["en", "fr", "mg"]) {
   const directory = new URL(language + "/", root);
   for (const file of readdirSync(directory).filter(name => name.endsWith(".html"))) {
