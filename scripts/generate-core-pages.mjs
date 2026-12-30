@@ -302,6 +302,38 @@ const growthCopy = {
 };
 
 
+
+const independentContact = {
+  "en": {
+    "email": "Email your request",
+    "formEmail": "Prepare request by email",
+    "consent": "I have read the privacy policy and agree to prepare this request for my chosen contact method.",
+    "phone": "Phone / WhatsApp (optional)",
+    "subject": "Alliance Anglophone – enrollment request",
+    "emailNote": "Your email app will open with a draft for you to review and send."
+  },
+  "fr": {
+    "email": "Envoyer votre demande par e-mail",
+    "formEmail": "Préparer la demande par e-mail",
+    "consent": "J’ai lu la politique de confidentialité et j’accepte de préparer cette demande via le canal choisi.",
+    "phone": "Téléphone / WhatsApp (facultatif)",
+    "subject": "Alliance Anglophone – demande d’inscription",
+    "emailNote": "Votre messagerie s’ouvrira avec un brouillon à vérifier et à envoyer."
+  },
+  "mg": {
+    "email": "Mandefasa fangatahana amin’ny mailaka",
+    "formEmail": "Hanomana fangatahana amin’ny mailaka",
+    "consent": "Novakiako ny politika momba ny tsiambaratelo ary ekeko ny hanomanana ity fangatahana ity amin’ny fomba fifandraisana nofidiko.",
+    "phone": "Telefaonina / WhatsApp (tsy voatery)",
+    "subject": "Alliance Anglophone – fangatahana fisoratana",
+    "emailNote": "Hisokatra ny mailakao miaraka amin’ny hafatra azo jerena sy alefa."
+  }
+};
+function emailEnrollmentLink(language, message) {
+  const c = independentContact[language];
+  return '<a class="aa-email-cta" data-event="email_enrollment" href="mailto:contact@allianceanglophone.mg?subject=' + encodeURIComponent(c.subject) + '&amp;body=' + encodeURIComponent(message) + '">' + c.email + '</a>';
+}
+
 function renderHome(language, c) {
   const h = c.home;
   const g = growthCopy[language];
@@ -314,14 +346,14 @@ function renderHome(language, c) {
   const steps = g.steps.map(([title, body]) => `<article class="action-card"><h3>${title}</h3><p>${body}</p></article>`).join("");
   const faqs = g.faqs.map(([question, answer], index) => `<details class="faq-item"${index === 0 ? " open" : ""}><summary>${question}</summary><p>${answer}</p></details>`).join("");
   return `<main id="main-content">
-    <section class="hero hero-home" aria-labelledby="hero-title"><div class="hero-content hero-home-content"><p class="hero-kicker">${g.kicker}</p><h1 id="hero-title">${g.title}</h1><p class="hero-lead">${g.lead}</p><div class="btn-row"><a class="btn btn-primary js-intake-cta" data-event="student_lead" href="${studentHref}">${h.primary}</a><a class="btn btn-secondary" data-event="programs_view" href="${c.links.programs}">${h.viewPrograms}</a></div><p class="hero-meta">${g.trust[1]}. ${g.trust[3]}.</p></div></section>
+    <section class="hero hero-home" aria-labelledby="hero-title"><div class="hero-content hero-home-content"><p class="hero-kicker">${g.kicker}</p><h1 id="hero-title">${g.title}</h1><p class="hero-lead">${g.lead}</p><div class="btn-row"><a class="btn btn-primary js-intake-cta" data-event="registration_view" href="${c.links.registration}">${h.primary}</a><a class="btn btn-secondary" data-event="programs_view" href="${c.links.programs}">${h.viewPrograms}</a></div><p class="aa-email-line">${emailEnrollmentLink(language, h.primaryMessage)}</p><p class="hero-meta">${g.trust[1]}. ${g.trust[3]}.</p></div></section>
     <section class="trust-strip" aria-label="${g.pathwaysTitle}">${trust}</section>
     <section class="section-white"><div class="section-title"><h2>${g.pathwaysTitle}</h2><p>${g.pathwaysLead}</p></div><div class="pathway-grid">${pathways}</div></section>
     <section><div class="section-title"><h2>${g.howTitle}</h2></div><div class="steps-grid">${steps}</div></section>
     <section class="section-white"><div class="two-col"><div><h2>${g.impactTitle}</h2><p>${g.impactBody}</p><a class="btn btn-secondary" data-event="impact_view" href="${g.links.impact}">${g.impactCta}</a></div><aside class="trust-note">${g.impactBody}</aside></div></section>
     <section><div class="action-grid"><article class="action-card"><h2>${g.partnerTitle}</h2><p>${g.partnerBody}</p><a class="btn btn-primary" data-event="partner_interest" href="${g.links.partners}">${g.partnerCta}</a></article><article class="action-card"><h2>${g.volunteerTitle}</h2><p>${g.volunteerBody}</p><a class="btn btn-secondary" data-event="volunteer_interest" href="${g.links.volunteer}">${g.volunteerCta}</a></article></div></section>
     <section class="faq-section"><div class="section-title"><h2>${g.faqTitle}</h2></div><div class="faq-list">${faqs}</div></section>
-    <section class="cta"><h2>${g.finalTitle}</h2><div class="btn-row" style="justify-content:center"><a class="btn btn-primary js-intake-cta" data-event="student_lead" href="${studentHref}">${h.primary}</a><a class="btn btn-secondary" data-event="partner_interest" href="${g.links.partners}">${g.partnerCta}</a><a class="btn btn-secondary" data-event="volunteer_interest" href="${g.links.volunteer}">${g.volunteerCta}</a></div></section>
+    <section class="cta"><h2>${g.finalTitle}</h2><div class="btn-row" style="justify-content:center"><a class="btn btn-primary js-intake-cta" data-event="registration_view" href="${c.links.registration}">${h.primary}</a><a class="btn btn-secondary" data-event="partner_interest" href="${g.links.partners}">${g.partnerCta}</a><a class="btn btn-secondary" data-event="volunteer_interest" href="${g.links.volunteer}">${g.volunteerCta}</a></div><p class="aa-email-line">${emailEnrollmentLink(language, h.primaryMessage)}</p></section>
   </main>`;
 }
 
@@ -444,7 +476,7 @@ function renderRegistration(language, c) {
   const form = [
     field("fullName", l[0], `<input type="text" id="fullName" autocomplete="name" required>`),
     field("age", l[1], `<input type="number" id="age" inputmode="numeric" autocomplete="off" required>`),
-    field("whatsapp", l[2], `<input type="tel" id="whatsapp" autocomplete="tel" inputmode="tel" placeholder="+261 34 000 0000" required>`),
+    field("whatsapp", independentContact[language].phone, `<input type="tel" id="whatsapp" autocomplete="tel" inputmode="tel" placeholder="+261 34 000 0000">`),
     field("email", l[3], `<input type="email" id="email" autocomplete="email">`),
     field("city", l[4], `<input type="text" id="city" autocomplete="address-level2">`),
     field("level", l[5], `<select id="level" required><option value="">${r.select}</option>${options(r.levels)}</select>`),
@@ -464,10 +496,10 @@ function renderRegistration(language, c) {
   }[language];
   const specialistHref = whatsappHref(specialistMessage);
   const quickPaths = `<div class="quick-path-grid">
-    <article class="quick-path-card featured"><span class="tag">${r.beginnerTitle}</span><h3>${r.beginnerTitle}</h3><p>${r.beginnerDetails}</p><a class="quick-path-price-link" href="${c.links.pricing}">${r.pricingCta}</a><a class="btn btn-whatsapp js-intake-cta" href="${beginnerHref}">${r.beginnerCta}</a></article>
-    <article class="quick-path-card"><span class="tag">${r.specialistTitle}</span><h3>${r.specialistTitle}</h3><p>${r.specialistDetails}</p><a class="quick-path-price-link" href="${c.links.pricing}">${r.pricingCta}</a><a class="btn btn-whatsapp" href="${specialistHref}">${r.specialistCta}</a></article>
+    <article class="quick-path-card featured"><span class="tag">${r.beginnerTitle}</span><h3>${r.beginnerTitle}</h3><p>${r.beginnerDetails}</p><a class="quick-path-price-link" href="${c.links.pricing}">${r.pricingCta}</a><a class="btn btn-whatsapp js-intake-cta" href="${beginnerHref}">${r.beginnerCta}</a>${emailEnrollmentLink(language, c.home.primaryMessage)}</article>
+    <article class="quick-path-card"><span class="tag">${r.specialistTitle}</span><h3>${r.specialistTitle}</h3><p>${r.specialistDetails}</p><a class="quick-path-price-link" href="${c.links.pricing}">${r.pricingCta}</a><a class="btn btn-whatsapp" href="${specialistHref}">${r.specialistCta}</a>${emailEnrollmentLink(language, specialistMessage)}</article>
   </div>`;
-  const detailedForm = `<details class="full-registration"><summary>${r.detailedSummary}</summary><div class="section-title detailed-form-title"><h2>${r.detailedTitle}</h2><p>${r.process}</p></div><div class="layout"><div class="form-card"><div class="notice"><strong>${r.notice}</strong></div><form id="registrationForm"><div class="form-grid">${form}</div><label class="privacy-consent"><input type="checkbox" required><span>${r.consent} <a href="${c.links.privacy}">${c.links.privacyLabel}</a></span></label><label class="privacy-consent"><input type="checkbox" required><span>${r.terms} <a href="${c.links.terms}">${c.links.termsLabel}</a></span></label><button class="btn btn-whatsapp" type="submit">${r.submit}</button></form></div><aside class="side-card"><h3>${r.help}</h3><p>${r.process}</p><ul><li>WhatsApp: +261 34 920 1200</li><li>Email: contact@allianceanglophone.mg</li><li>${r.intro}</li></ul><a class="btn btn-secondary js-intake-cta" href="${beginnerHref}">${r.beginnerCta}</a></aside></div></details>`;
+  const detailedForm = `<details class="full-registration"><summary>${r.detailedSummary}</summary><div class="section-title detailed-form-title"><h2>${r.detailedTitle}</h2><p>${r.process}</p></div><div class="layout"><div class="form-card"><div class="notice"><strong>${r.notice}</strong></div><form id="registrationForm"><div class="form-grid">${form}</div><label class="privacy-consent"><input type="checkbox" required><span>${independentContact[language].consent} <a href="${c.links.privacy}">${c.links.privacyLabel}</a></span></label><label class="privacy-consent"><input type="checkbox" required><span>${r.terms} <a href="${c.links.terms}">${c.links.termsLabel}</a></span></label><div class="aa-registration-actions"><button class="btn btn-whatsapp" type="submit">${r.submit}</button><button class="btn btn-secondary" type="submit" name="channel" value="email">${independentContact[language].formEmail}</button></div><p class="aa-email-line">${independentContact[language].emailNote}</p></form></div><aside class="side-card"><h3>${r.help}</h3><p>${r.process}</p><ul><li>WhatsApp: +261 34 920 1200</li><li>Email: contact@allianceanglophone.mg</li><li>${r.intro}</li></ul><a class="btn btn-secondary js-intake-cta" href="${beginnerHref}">${r.beginnerCta}</a></aside></div></details>`;
   return `<main id="main-content"><section class="page-hero"><h1>${r.heading}</h1><p>${r.intro}</p></section><section class="section-white"><div class="section-title"><h2>${r.formTitle}</h2><p>${r.process}</p></div>${quickPaths}${detailedForm}</section></main>`;
 }
 

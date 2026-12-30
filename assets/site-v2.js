@@ -61,15 +61,16 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!document.body.matches(".policy-page, .thank-you-page") && !document.querySelector(".sticky-enrollment")) {
     const sticky = document.createElement("aside");
     sticky.className = "sticky-enrollment";
-    sticky.setAttribute("aria-label", copy.whatsapp);
+    sticky.setAttribute("aria-label", copy.stickyCta);
 
     const label = document.createElement("span");
     label.className = "sticky-enrollment-label";
     label.textContent = copy.stickyLabel;
 
     const link = document.createElement("a");
-    link.className = "btn btn-whatsapp";
-    link.href = document.querySelector(".js-intake-cta")?.href || "https://wa.me/261349201200";
+    link.className = "btn btn-primary";
+    const registrationPages = { en: "registration.html", fr: "inscription.html", mg: "fisoratana.html" };
+    link.href = registrationPages[language] || registrationPages.fr;
     link.textContent = copy.stickyCta;
 
     sticky.append(label, link);

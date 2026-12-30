@@ -89,6 +89,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const details = copy.labels.map((label, index) => `${label}: ${values[index] || copy.missing}`).join("\n");
     const message = `${copy.greeting}\n\n${copy.request}\n\n${details}\n\n${copy.thanks}`;
+    if (event.submitter?.value === "email") {
+      const subjects = {"en":"Alliance Anglophone – enrollment request","fr":"Alliance Anglophone – demande d’inscription","mg":"Alliance Anglophone – fangatahana fisoratana"};
+      const subject = subjects[language] || subjects.fr;
+      window.location.href = "mailto:contact@allianceanglophone.mg?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
+      return;
+    }
     const whatsappUrl = `https://wa.me/261349201200?text=${encodeURIComponent(message)}`;
     const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     if (opened) window.location.assign(copy.thankYou);
