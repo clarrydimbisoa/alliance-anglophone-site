@@ -33,7 +33,7 @@ for (const path of primary) {
   const refresh = /(?:en\/(?:index|registration|contact)|fr\/(?:index|inscription|contact)|mg\/(?:index|fisoratana|fifandraisana))\.html$/.test(file);
   const scriptVersion = refresh ? "20261230-1" : "20261222-2";
   assert(html.includes("assets/style-v2.css?v=20261222-2") && html.includes("assets/site-v2.js?v=" + scriptVersion), file + ": missing shared asset cache version");
-  if (refresh) assert(html.includes("assets/enrollment-polish-v1.css?v=20261230"), file + ": missing enrollment appearance stylesheet");
+  if (refresh) assert(html.includes("assets/enrollment-polish-v1.css?v=20261230-2"), file + ": missing enrollment appearance stylesheet");
   assert(html.includes("site-v2.js"), `${file}: missing shared navigation/accessibility script`);
   assert(html.includes("favicon-32.png"), `${file}: missing favicon`);
   assert(html.includes('property="og:image"'), `${file}: missing Open Graph image`);

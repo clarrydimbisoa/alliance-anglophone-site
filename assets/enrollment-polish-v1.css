@@ -5,13 +5,13 @@ body:is(.home-page,.registration-page,.contact-page) .topbar { background:#082a5
 body:is(.home-page,.registration-page,.contact-page) a:focus-visible, body:is(.home-page,.registration-page,.contact-page) button:focus-visible { outline:3px solid #d5a646; outline-offset:4px; }
 .home-page .hero.hero-home {
   min-height:clamp(480px,48vw,650px);
-  padding:clamp(50px,6vw,92px) max(5%,calc((100vw - 1240px)/2));
+  padding:clamp(44px,4.5vw,76px) max(5%,calc((100vw - 1240px)/2));
   background:linear-gradient(90deg,#061d41 0%,#092b55f7 34%,#0b3158b8 56%,#0b315851 79%,#0b31581f 100%),url("hero-home-v2.webp") right center/cover no-repeat;
   align-items:center;
 }
-.home-page .hero.hero-home .hero-content { width:min(690px,100%); max-width:690px; padding:0; background:none; box-shadow:none; border:0; border-radius:0; }
-.home-page .hero-home .hero-kicker { font-size:.83rem; letter-spacing:.055em; text-transform:uppercase; display:flex; align-items:center; gap:9px; color:#f4cf7d; margin:0 0 20px; }
-.home-page .hero-home h1 { max-width:680px; font-size:clamp(2.55rem,4.8vw,4.45rem); line-height:1.06; letter-spacing:-.045em; font-weight:800; margin:0 0 24px; }
+.home-page .hero.hero-home .hero-content { width:min(690px,100%); max-width:690px; padding:0; margin:0; background:none; box-shadow:none; border:0; border-radius:0; }
+.home-page .hero-home .hero-kicker { font-size:.83rem; letter-spacing:.055em; text-transform:uppercase; display:flex; align-items:center; gap:9px; color:#f4cf7d; margin:0 0 20px; width:fit-content; max-width:100%; padding:0; border:0; border-radius:0; background:none; }
+.home-page .hero-home h1 { max-width:680px; font-size:clamp(2.55rem,4.25vw,4rem); line-height:1.06; letter-spacing:-.045em; font-weight:800; margin:0 0 24px; }
 .home-page .hero-home .hero-lead { max-width:590px; color:#eef4fc; font-size:clamp(1rem,1.3vw,1.2rem); line-height:1.7; margin:0 0 28px; }
 .home-page .hero-home .btn-row { justify-content:flex-start; gap:12px; margin:0 0 10px; }
 .home-page .hero-home .btn { min-width:0; margin:0; border-radius:9px; padding:14px 22px; }
